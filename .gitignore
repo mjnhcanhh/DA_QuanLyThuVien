@@ -1,0 +1,6 @@
+# Bỏ qua thư mục cache và tạm thời của Visual Studio/IDE
+.vs/
+
+# Bỏ qua thư mục build (thường có trong các dự án .NET)
+[Bb]in/
+[Oo]bj/
