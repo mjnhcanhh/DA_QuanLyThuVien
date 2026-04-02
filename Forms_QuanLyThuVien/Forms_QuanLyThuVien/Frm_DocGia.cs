@@ -3,16 +3,17 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
+using System.Configuration;
 
 namespace Forms_QuanLyThuVien
 {
     public partial class Frm_DocGia : Form
     {
-        // Connection QL_THUVIEN của bạn
+        // Connection QL_THUVIEN: Đọc chuỗi kết nối từ App.config
         private readonly string _connectionString =
-            @"Data Source=DESKTOP-GP52F5J;Initial Catalog=QL_THUVIEN;Integrated Security=True";
+            ConfigurationManager.ConnectionStrings["QLThuVien"].ConnectionString;
 
-        private bool _isAdding = false;   // true = thêm, false = sửa
+        private bool _isAdding = false;    // true = thêm, false = sửa
 
         public Frm_DocGia()
         {
@@ -20,6 +21,44 @@ namespace Forms_QuanLyThuVien
             this.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
             InitializeComponent();
         }
+
+        // ============ HÀM LẤY MÃ ĐỘC GIẢ TỰ ĐỘNG ============
+        private string GetNextMaDG()
+        {
+            string nextMaDG = "DG001";
+            string sql = "SELECT MAX(MADG) FROM DOCGIA";
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(_connectionString))
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    conn.Open();
+                    object result = cmd.ExecuteScalar();
+
+                    if (result != null && result != DBNull.Value)
+                    {
+                        string maxMaDG = result.ToString().Trim();
+                        // Đảm bảo mã có prefix "DG" và đủ dài để phân tích
+                        if (maxMaDG.StartsWith("DG", StringComparison.OrdinalIgnoreCase) && maxMaDG.Length > 2)
+                        {
+                            string numberPart = maxMaDG.Substring(2);
+                            if (int.TryParse(numberPart, out int number))
+                            {
+                                number++;
+                                nextMaDG = "DG" + number.ToString("D3");
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi lấy mã độc giả tự động: " + ex.Message, "Lỗi");
+                return "";
+            }
+            return nextMaDG;
+        }
+        // ===================================================
 
         // ====== LOAD FORM ======
         private void Frm_DocGia_Load(object sender, EventArgs e)
@@ -56,7 +95,9 @@ namespace Forms_QuanLyThuVien
         // ====== BẬT/TẮT Ô NHẬP ======
         private void SetControls(bool editing)
         {
-            txtMaDG.Enabled = editing && _isAdding;
+            // Mã độc giả luôn bị TẮT nhập thủ công
+            txtMaDG.Enabled = false; // <<< ĐÃ SỬA: Luôn tắt nhập thủ công
+
             txtHoTen.Enabled = editing;
             dtpNgaySinh.Enabled = editing;
             cboGioiTinh.Enabled = editing;
@@ -73,38 +114,45 @@ namespace Forms_QuanLyThuVien
             btnThoat.Enabled = !editing;
         }
 
-        // ====== LOAD ĐỘC GIẢ TỪ DB (gọi PROCEDURE) ======
+        // ====== LOAD ĐỘC GIẢ TỪ DB (gọi PROCEDURE: sp_DocGia_SelectAll) ======
         private void LoadDocGia()
         {
-            using (SqlConnection conn = new SqlConnection(_connectionString))
-            using (SqlCommand cmd = new SqlCommand("sp_DocGia_SelectAll", conn))
+            try
             {
-                cmd.CommandType = CommandType.StoredProcedure;
+                using (SqlConnection conn = new SqlConnection(_connectionString))
+                using (SqlCommand cmd = new SqlCommand("sp_DocGia_SelectAll", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
 
-                SqlDataAdapter da = new SqlDataAdapter(cmd);
-                DataTable dt = new DataTable();
-                da.Fill(dt);
+                    SqlDataAdapter da = new SqlDataAdapter(cmd);
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
 
-                dgvDocGia.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
-                dgvDocGia.DataSource = dt;
+                    dgvDocGia.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+                    dgvDocGia.DataSource = dt;
 
-                lblTongSo.Text = "Tổng số độc giả: " + dt.Rows.Count;
+                    lblTongSo.Text = "Tổng số độc giả: " + dt.Rows.Count;
 
-                // căn độ rộng cột
-                if (dgvDocGia.Columns.Contains("MADG"))
-                    dgvDocGia.Columns["MADG"].Width = 80;
-                if (dgvDocGia.Columns.Contains("HOTEN"))
-                    dgvDocGia.Columns["HOTEN"].Width = 170;
-                if (dgvDocGia.Columns.Contains("NGAYSINH"))
-                    dgvDocGia.Columns["NGAYSINH"].Width = 100;
-                if (dgvDocGia.Columns.Contains("PHAI"))
-                    dgvDocGia.Columns["PHAI"].Width = 60;
-                if (dgvDocGia.Columns.Contains("DIACHI"))
-                    dgvDocGia.Columns["DIACHI"].Width = 280;
-                if (dgvDocGia.Columns.Contains("SDT"))
-                    dgvDocGia.Columns["SDT"].Width = 110;
-                if (dgvDocGia.Columns.Contains("EMAIL"))
-                    dgvDocGia.Columns["EMAIL"].Width = 220;
+                    // căn độ rộng cột
+                    if (dgvDocGia.Columns.Contains("MADG"))
+                        dgvDocGia.Columns["MADG"].Width = 80;
+                    if (dgvDocGia.Columns.Contains("HOTEN"))
+                        dgvDocGia.Columns["HOTEN"].Width = 170;
+                    if (dgvDocGia.Columns.Contains("NGAYSINH"))
+                        dgvDocGia.Columns["NGAYSINH"].Width = 100;
+                    if (dgvDocGia.Columns.Contains("PHAI"))
+                        dgvDocGia.Columns["PHAI"].Width = 60;
+                    if (dgvDocGia.Columns.Contains("DIACHI"))
+                        dgvDocGia.Columns["DIACHI"].Width = 280;
+                    if (dgvDocGia.Columns.Contains("SDT"))
+                        dgvDocGia.Columns["SDT"].Width = 110;
+                    if (dgvDocGia.Columns.Contains("EMAIL"))
+                        dgvDocGia.Columns["EMAIL"].Width = 220;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi tải danh sách độc giả: " + ex.Message, "Lỗi");
             }
         }
 
@@ -123,7 +171,17 @@ namespace Forms_QuanLyThuVien
             lblTongTienDG.Text = "0 đ";
 
             SetControls(true);
-            txtMaDG.Focus();
+
+            // Tự động tạo mã độc giả
+            string nextMaDG = GetNextMaDG();
+            if (string.IsNullOrEmpty(nextMaDG))
+            {
+                SetControls(false); // Hủy thao tác nếu không lấy được mã
+                _isAdding = false;
+                return;
+            }
+            txtMaDG.Text = nextMaDG; // <<< ĐÃ SỬA: Gán mã tự động
+            txtHoTen.Focus(); // <<< ĐÃ SỬA: Chuyển focus sang Họ tên
         }
 
         // ====== NÚT SỬA ======
@@ -137,18 +195,34 @@ namespace Forms_QuanLyThuVien
 
             _isAdding = false;
             SetControls(true);
-            txtMaDG.Enabled = false;  // không cho sửa mã
+            // txtMaDG.Enabled = false; // Đã xử lý trong SetControls, bỏ dòng này
         }
 
-        // ====== NÚT LƯU (THÊM / SỬA) ======
+        // ====== NÚT LƯU (THÊM / SỬA) - DÙNG SP (ĐÃ FIX LỖI THAM SỐ VÀ XỬ LÝ LỖI SQL) ======
         private void btnLuu_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtMaDG.Text) ||
                 string.IsNullOrWhiteSpace(txtHoTen.Text))
             {
-                MessageBox.Show("Mã độc giả và Họ tên không được để trống!", "Thông báo");
+                MessageBox.Show("Mã độc giả (tự động điền) và Họ tên không được để trống!", "Thông báo");
                 return;
             }
+
+            // THÊM VALIDATION ĐỘ DÀI CƠ BẢN CHO SDT VÀ EMAIL
+            if (txtSDT.Text.Trim().Length > 15)
+            {
+                MessageBox.Show("Số điện thoại không được vượt quá 15 ký tự.", "Lỗi nhập liệu");
+                txtSDT.Focus();
+                return;
+            }
+
+            if (txtEmail.Text.Trim().Length > 100)
+            {
+                MessageBox.Show("Email không được vượt quá 100 ký tự.", "Lỗi nhập liệu");
+                txtEmail.Focus();
+                return;
+            }
+
 
             try
             {
@@ -157,32 +231,98 @@ namespace Forms_QuanLyThuVien
                 {
                     cmd.Connection = conn;
                     cmd.CommandType = CommandType.StoredProcedure;
+                    // Chọn SP tương ứng
                     cmd.CommandText = _isAdding ? "sp_DocGia_Insert" : "sp_DocGia_Update";
 
-                    cmd.Parameters.AddWithValue("@MaDG", txtMaDG.Text.Trim());
-                    cmd.Parameters.AddWithValue("@HoTen", txtHoTen.Text.Trim());
-                    cmd.Parameters.AddWithValue("@NgaySinh", dtpNgaySinh.Value.Date);
-                    cmd.Parameters.AddWithValue("@Phai", cboGioiTinh.SelectedItem.ToString());
-                    cmd.Parameters.AddWithValue("@DiaChi", txtDiaChi.Text.Trim());
-                    cmd.Parameters.AddWithValue("@SDT", txtSDT.Text.Trim());
-                    cmd.Parameters.AddWithValue("@Email", txtEmail.Text.Trim());
+                    // === SỬ DỤNG ADD() RÕ RÀNG VỚI KIỂU DỮ LIỆU CHÍNH XÁC ===
+                    // MADG là CHAR(5)
+                    cmd.Parameters.Add("@MaDG", SqlDbType.Char, 5).Value = txtMaDG.Text.Trim();
+
+                    // HOTEN là NVARCHAR(100)
+                    cmd.Parameters.Add("@HoTen", SqlDbType.NVarChar, 100).Value = txtHoTen.Text.Trim();
+
+                    // NGAYSINH là DATE (Sử dụng SqlDbType.Date)
+                    cmd.Parameters.Add("@NgaySinh", SqlDbType.Date).Value = dtpNgaySinh.Value.Date;
+
+                    // PHAI là NVARCHAR(5)
+                    cmd.Parameters.Add("@Phai", SqlDbType.NVarChar, 5).Value = cboGioiTinh.SelectedItem.ToString();
+
+                    // DIACHI là NVARCHAR(200)
+                    cmd.Parameters.Add("@DiaChi", SqlDbType.NVarChar, 200).Value = txtDiaChi.Text.Trim();
+
+                    // SDT là VARCHAR(15)
+                    cmd.Parameters.Add("@SDT", SqlDbType.VarChar, 15).Value = txtSDT.Text.Trim();
+
+                    // EMAIL là VARCHAR(100), xử lý giá trị NULL
+                    object emailValue = string.IsNullOrWhiteSpace(txtEmail.Text) ? (object)DBNull.Value : txtEmail.Text.Trim();
+                    cmd.Parameters.Add("@Email", SqlDbType.VarChar, 100).Value = emailValue;
+                    // =============================================================
 
                     conn.Open();
                     cmd.ExecuteNonQuery();
                 }
 
                 MessageBox.Show("Lưu dữ liệu thành công!", "Thông báo");
+                // === Vấn đề Load dữ liệu: đảm bảo LoadDocGia() được gọi sau khi lưu thành công ===
                 LoadDocGia();
                 _isAdding = false;
                 SetControls(false);
             }
+            // **********************************************
+            // XỬ LÝ LỖI SQL CHI TIẾT HƠN
+            // **********************************************
+            catch (SqlException sqlex)
+            {
+                string errorMessage = "Lỗi khi lưu độc giả: ";
+                if (sqlex.Number == 2627 || sqlex.Number == 2601) // Lỗi vi phạm khóa chính/khóa duy nhất (PK/Unique)
+                {
+                    // Lỗi xảy ra khi thêm mới (isAdding = true)
+                    if (_isAdding && sqlex.Message.Contains("PRIMARY KEY"))
+                    {
+                        errorMessage += "Mã độc giả (MADG) đã tồn tại. Vui lòng kiểm tra và khởi động lại thao tác thêm.";
+                    }
+                    // Lỗi vi phạm UNIQUE constraint (SDT/EMAIL)
+                    else if (sqlex.Message.Contains("UQ_DOCGIA_SDT"))
+                    {
+                        errorMessage += "Số điện thoại này đã được đăng ký cho độc giả khác.";
+                    }
+                    else if (sqlex.Message.Contains("UQ_DOCGIA_EMAIL"))
+                    {
+                        errorMessage += "Email này đã được đăng ký cho độc giả khác.";
+                    }
+                    else // Lỗi Unique/PK chung khác
+                    {
+                        errorMessage += "Dữ liệu bạn nhập đã bị trùng lặp (PK/Unique Key). " + sqlex.Message;
+                    }
+                }
+                else if (sqlex.Number == 515) // Lỗi NULL không hợp lệ (ví dụ: HOTEN là NOT NULL)
+                {
+                    errorMessage += "Vui lòng nhập đầy đủ các trường bắt buộc (không được để trống).";
+                }
+                else if (sqlex.Number == 242 || sqlex.Number == 241) // Lỗi chuyển đổi kiểu dữ liệu (ngày tháng)
+                {
+                    errorMessage += "Lỗi chuyển đổi dữ liệu. Hãy kiểm tra định dạng Ngày Sinh.";
+                }
+                else if (sqlex.Number == 8152) // String or binary data would be truncated
+                {
+                    errorMessage += "Dữ liệu quá dài so với quy định. Vui lòng kiểm tra lại độ dài các trường (Họ tên, Địa chỉ, SĐT, Email).";
+                }
+                else // Lỗi SQL khác
+                {
+                    errorMessage += sqlex.Message;
+                }
+
+                MessageBox.Show(errorMessage, "Lỗi SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            // **********************************************
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi khi lưu độc giả: " + ex.Message, "Lỗi");
+                // Lỗi hệ thống khác
+                MessageBox.Show("Lỗi hệ thống: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        // ====== NÚT XÓA ======
+        // ====== NÚT XÓA - DÙNG SP: sp_DocGia_Delete (ĐÃ FIX LỖI THAM SỐ) ======
         private void btnXoa_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtMaDG.Text))
@@ -201,7 +341,9 @@ namespace Forms_QuanLyThuVien
                 using (SqlCommand cmd = new SqlCommand("sp_DocGia_Delete", conn))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@MaDG", txtMaDG.Text.Trim());
+
+                    // SỬ DỤNG ADD() RÕ RÀNG CHO CHAR(5)
+                    cmd.Parameters.Add("@MaDG", SqlDbType.Char, 5).Value = txtMaDG.Text.Trim();
 
                     conn.Open();
                     cmd.ExecuteNonQuery();
@@ -211,9 +353,24 @@ namespace Forms_QuanLyThuVien
                 LoadDocGia();
                 lblTongTienDG.Text = "0 đ";
             }
+            // BẮT LỖI SQL ĐỂ XỬ LÝ LỖI KHÓA NGOẠI
+            catch (SqlException sqlex)
+            {
+                string errorMessage = "Lỗi khi xóa độc giả: ";
+                if (sqlex.Number == 547) // Lỗi Foreign Key Constraint (Khóa Ngoại)
+                {
+                    errorMessage += "Không thể xóa độc giả này vì họ đang có dữ liệu liên quan (ví dụ: Phiếu Mượn, Hóa Đơn). Vui lòng xóa các dữ liệu liên quan trước.";
+                }
+                else
+                {
+                    errorMessage += sqlex.Message;
+                }
+                MessageBox.Show(errorMessage, "Lỗi SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi khi xóa độc giả: " + ex.Message, "Lỗi");
+                // Lỗi hệ thống khác
+                MessageBox.Show("Lỗi hệ thống: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -244,13 +401,31 @@ namespace Forms_QuanLyThuVien
             if (DateTime.TryParse(row.Cells["NGAYSINH"].Value?.ToString(), out DateTime ns))
                 dtpNgaySinh.Value = ns;
 
-            cboGioiTinh.SelectedItem = row.Cells["PHAI"].Value?.ToString();
+            // Đảm bảo item được chọn nếu giá trị không phải null
+            string phai = row.Cells["PHAI"].Value?.ToString();
+            if (!string.IsNullOrEmpty(phai))
+            {
+                cboGioiTinh.SelectedItem = phai;
+            }
+
             txtDiaChi.Text = row.Cells["DIACHI"].Value?.ToString();
             txtSDT.Text = row.Cells["SDT"].Value?.ToString();
             txtEmail.Text = row.Cells["EMAIL"].Value?.ToString();
 
             _isAdding = false;
             SetControls(false);
+
+            // Tự động cập nhật tổng tiền khi chọn độc giả
+            try
+            {
+                decimal tong = GetTongTienTheoDocGia(txtMaDG.Text.Trim());
+                lblTongTienDG.Text = tong.ToString("#,##0") + " đ";
+            }
+            catch
+            {
+                lblTongTienDG.Text = "Lỗi";
+                // Có thể bỏ qua việc hiển thị lỗi chi tiết cho trải nghiệm người dùng tốt hơn
+            }
         }
 
         // ====== FUNCTION: GỌI fn_TongTienTheoDocGia ======
@@ -261,7 +436,9 @@ namespace Forms_QuanLyThuVien
                 "SELECT dbo.fn_TongTienTheoDocGia(@MADG)", conn))
             {
                 cmd.CommandType = CommandType.Text;
-                cmd.Parameters.AddWithValue("@MADG", maDG);
+
+                // SỬ DỤNG ADD() RÕ RÀNG CHO CHAR(5) TRONG DB
+                cmd.Parameters.Add("@MADG", SqlDbType.Char, 5).Value = maDG;
 
                 conn.Open();
                 object result = cmd.ExecuteScalar();
@@ -281,8 +458,8 @@ namespace Forms_QuanLyThuVien
             if (string.IsNullOrEmpty(maDG))
             {
                 MessageBox.Show("Vui lòng nhập hoặc chọn mã độc giả.",
-                                "Thông báo",
-                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                 "Thông báo",
+                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -294,7 +471,7 @@ namespace Forms_QuanLyThuVien
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi khi tính tổng tiền hóa đơn: " + ex.Message,
-                                "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                 "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }

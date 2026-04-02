@@ -1,13 +1,15 @@
 ﻿using System;
+using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
-
+using System.Configuration; 
 namespace Forms_QuanLyThuVien
 {
     public partial class UCDoiMatKhau : UserControl
     {
-        private string _connectionString =
-            @"Data Source=DESKTOP-GP52F5J;Initial Catalog=QL_THUVIEN;Integrated Security=True";
+        // Đọc chuỗi kết nối từ App.config
+        private readonly string _connectionString =
+            ConfigurationManager.ConnectionStrings["QLThuVien"].ConnectionString;
 
         public UCDoiMatKhau()
         {
@@ -17,60 +19,89 @@ namespace Forms_QuanLyThuVien
 
         private void btnDoi_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtTaiKhoan.Text) ||
-                string.IsNullOrWhiteSpace(txtMatKhauCu.Text) ||
-                string.IsNullOrWhiteSpace(txtMatKhauMoi.Text) ||
-                string.IsNullOrWhiteSpace(txtNhapLai.Text))
+            string taiKhoan = txtTaiKhoan.Text.Trim();
+            string matKhauCu = txtMatKhauCu.Text.Trim();
+            string matKhauMoi = txtMatKhauMoi.Text.Trim();
+            string nhapLai = txtNhapLai.Text.Trim();
+
+            // 1. Kiểm tra nhập liệu
+            if (string.IsNullOrWhiteSpace(taiKhoan) ||
+                string.IsNullOrWhiteSpace(matKhauCu) ||
+                string.IsNullOrWhiteSpace(matKhauMoi) ||
+                string.IsNullOrWhiteSpace(nhapLai))
             {
                 MessageBox.Show("Vui lòng nhập đầy đủ thông tin!", "Thông báo");
                 return;
             }
 
-            if (txtMatKhauMoi.Text != txtNhapLai.Text)
+            if (matKhauMoi != nhapLai)
             {
                 MessageBox.Show("Mật khẩu mới và nhập lại không khớp!", "Thông báo");
                 return;
             }
 
+            // Đảm bảo mật khẩu mới khác mật khẩu cũ (Logic nghiệp vụ)
+            if (matKhauMoi == matKhauCu)
+            {
+                MessageBox.Show("Mật khẩu mới phải khác mật khẩu cũ!", "Thông báo");
+                return;
+            }
+
             try
             {
-                int rows;
-
                 using (SqlConnection conn = new SqlConnection(_connectionString))
-                using (SqlCommand cmd = new SqlCommand(
-                    @"UPDATE NhanVien
-                      SET MatKhau = @MatKhauMoi
-                      WHERE TaiKhoan = @TaiKhoan AND MatKhau = @MatKhauCu", conn))
+                // Dùng Stored Procedure đã định nghĩa trong SQL Canvas
+                using (SqlCommand cmd = new SqlCommand("sp_NhanVien_ChangePassword", conn))
                 {
-                    cmd.Parameters.AddWithValue("@TaiKhoan", txtTaiKhoan.Text.Trim());
-                    cmd.Parameters.AddWithValue("@MatKhauCu", txtMatKhauCu.Text.Trim());
-                    cmd.Parameters.AddWithValue("@MatKhauMoi", txtMatKhauMoi.Text.Trim());
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    // Tham số cho Stored Procedure
+                    cmd.Parameters.Add("@TaiKhoan", SqlDbType.NVarChar, 50).Value = taiKhoan;
+                    cmd.Parameters.Add("@MatKhauCu", SqlDbType.NVarChar, 50).Value = matKhauCu;
+                    cmd.Parameters.Add("@MatKhauMoi", SqlDbType.NVarChar, 50).Value = matKhauMoi;
 
                     conn.Open();
-                    rows = cmd.ExecuteNonQuery();
-                }
+                    int rows = cmd.ExecuteNonQuery();
 
-                if (rows == 0)
+                    // Stored Procedure trong SQL Canvas sử dụng RAISERROR khi sai TK/MK cũ.
+                    // Nếu không có lỗi SQL và lệnh thực thi thành công:
+                    if (rows > 0)
+                    {
+                        MessageBox.Show("Đổi mật khẩu thành công!", "Thông báo",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                        // Xoá nội dung ô nhập
+                        txtMatKhauCu.Clear();
+                        txtMatKhauMoi.Clear();
+                        txtNhapLai.Clear();
+                        return;
+                    }
+                    else if (rows == 0)
+                    {
+                        // Trường hợp SP không dùng RAISERROR mà chỉ không UPDATE (rows = 0)
+                        MessageBox.Show("Tài khoản hoặc mật khẩu cũ không đúng!", "Thông báo",
+                             MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                }
+            }
+            catch (SqlException sqlex)
+            {
+                // Bắt lỗi RAISERROR (Level 16) từ Stored Procedure
+                if (sqlex.Number >= 50000)
                 {
-                    MessageBox.Show(
-                        "Tài khoản hoặc mật khẩu cũ không đúng!",
-                        "Thông báo",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-                    return;
+                    MessageBox.Show(sqlex.Message, "Đổi mật khẩu thất bại",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
-
-                MessageBox.Show("Đổi mật khẩu thành công!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                // Xoá nội dung ô nhập
-                txtMatKhauCu.Clear();
-                txtMatKhauMoi.Clear();
-                txtNhapLai.Clear();
+                else
+                {
+                    MessageBox.Show("Lỗi SQL: " + sqlex.Message, "Lỗi",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi: " + ex.Message, "Lỗi",
+                MessageBox.Show("Lỗi hệ thống: " + ex.Message, "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

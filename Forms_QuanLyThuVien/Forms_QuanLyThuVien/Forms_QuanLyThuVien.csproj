@@ -47,6 +47,18 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Form_HoTro.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form_HoTro.Designer.cs">
+      <DependentUpon>Form_HoTro.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Frm.TheLoai.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm.TheLoai.Designer.cs">
+      <DependentUpon>Frm.TheLoai.cs</DependentUpon>
+    </Compile>
     <Compile Include="Frm_BaoCaoThongKe.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -71,6 +83,12 @@
     <Compile Include="FormMain.Designer.cs">
       <DependentUpon>FormMain.cs</DependentUpon>
     </Compile>
+    <Compile Include="Frm_Kho.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Kho.Designer.cs">
+      <DependentUpon>Frm_Kho.cs</DependentUpon>
+    </Compile>
     <Compile Include="Frm_MuonTra.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -82,6 +100,24 @@
     </Compile>
     <Compile Include="Frm_NhanVien.Designer.cs">
       <DependentUpon>Frm_NhanVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_NhaXuatBan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_NhaXuatBan.Designer.cs">
+      <DependentUpon>Frm_NhaXuatBan.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_PhieuPhat.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_PhieuPhat.Designer.cs">
+      <DependentUpon>Frm_PhieuPhat.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_TacGia.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_TacGia.Designer.cs">
+      <DependentUpon>Frm_TacGia.cs</DependentUpon>
     </Compile>
     <Compile Include="Frm_TaiLieu.cs">
       <SubType>Form</SubType>

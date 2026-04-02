@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Configuration;
+using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
@@ -11,13 +13,15 @@ namespace Forms_QuanLyThuVien
         private PictureBox _picLogo;
 
         // Thông tin nhân viên
-        private string _hoTen = "Minh";
+        private string _hoTen = "Cảnh";
         private string _taiKhoan = "admin";
+        private string _role = "ADMIN";
 
         // Trạng thái submenu
         private bool _heThongCollapsed = true;
         private bool _danhMucCollapsed = true;
         private bool _timKiemCollapsed = true;
+        private bool _khoCollapsed = true;
 
         // Footer
         private Panel _panelFooter;
@@ -57,10 +61,11 @@ namespace Forms_QuanLyThuVien
         }
 
         // --------------------- LOAD FORM ---------------------
-        public void SetThongTinNhanVien(string hoTen, string taiKhoan)
+        public void SetThongTinNhanVien(string hoTen, string taiKhoan, string role)
         {
             _hoTen = hoTen;
             _taiKhoan = taiKhoan;
+            _role = role;
 
             lblNhanVien.Text = "Nhân viên: " + hoTen;
             lblTaiKhoan.Text = "Tài khoản: " + taiKhoan;
@@ -74,10 +79,12 @@ namespace Forms_QuanLyThuVien
             panelSubHeThong.Height = 0;
             panelSubDanhMuc.Height = 0;
             panelSubTimKiem.Height = 0;
+            panelSubKho.Height = 0;
 
             _heThongCollapsed = true;
             _danhMucCollapsed = true;
             _timKiemCollapsed = true;
+            _khoCollapsed = true;
             lblTkDocGia.Visible = false;
 
             StyleMenuLabel(lblMenuHeThong);
@@ -86,6 +93,7 @@ namespace Forms_QuanLyThuVien
             StyleMenuLabel(lblMenuTimKiem);
             StyleMenuLabel(lblMenuBaoCao);
             StyleMenuLabel(lblMenuTroGiup);
+            StyleMenuLabel(lblMenuKho);
 
             StyleSubLabel(lblSubTaoTaiKhoan);
             StyleSubLabel(lblSubDoiMatKhau);
@@ -102,7 +110,34 @@ namespace Forms_QuanLyThuVien
             StyleSubLabel(lblTkDocGia);
             StyleSubLabel(lblTkNhanVien);
 
+            StyleSubLabel(lblSubDmKho); // <--- STYLE SUB-LABEL KHO
+            StyleSubLabel(lblSubPhieuPhat); // <--- STYLE SUB-LABEL PHIẾU PHẠT
+
+            ApplyPermissions();
             CenterTitles();
+        }
+
+        // PHƯƠNG THỨC ÁP DỤNG PHÂN QUYỀN THEO YÊU CẦU
+        private void ApplyPermissions()
+        {
+            // Kiểm tra nếu vai trò không phải là ADMIN
+            if (_role != "ADMIN")
+            {
+                // 1. HỆ THỐNG: Ẩn các chức năng quản trị
+                lblSubTaoTaiKhoan.Visible = false;
+                lblSubDoiMatKhau.Visible = false;
+
+                // 2. DANH MỤC: Ẩn quản lý Nhân Viên
+                lblDmNhanVien.Visible = false;
+
+                // 3. KHO: ẨN MENU KHO VÀ SUB MENU (CHỈ ADMIN MỚI ĐƯỢC THAO TÁC)
+                lblMenuKho.Visible = false;
+                panelSubKho.Visible = false;
+
+                // 4. TÌM KIẾM: Ẩn tìm kiếm Nhân viên (và Độc giả)
+                lblTkNhanVien.Visible = false;
+                lblTkDocGia.Visible = false;
+            }
         }
 
         // -------------------- BACKGROUND TITLE ---------------------
@@ -125,7 +160,7 @@ namespace Forms_QuanLyThuVien
             _lblTitle = new Label
             {
                 AutoSize = true,
-                Text = "Đồ án: Quản lý Hệ Thống Thư Viện",
+                Text = "Đồ án: Quản lý Hệ Thống Thư Viện Sách",
                 Font = new Font("Segoe UI", 20F, FontStyle.Bold),
                 ForeColor = Color.Black,
                 BackColor = Color.Transparent
@@ -134,7 +169,7 @@ namespace Forms_QuanLyThuVien
             _lblThucHien = new Label
             {
                 AutoSize = true,
-                Text = "Thực hiện bởi: Nhóm 3",
+                Text = "Thực hiện bởi: Sinh Viên",
                 Font = new Font("Segoe UI", 12F, FontStyle.Italic),
                 ForeColor = Color.Black,
                 BackColor = Color.Transparent
@@ -143,7 +178,7 @@ namespace Forms_QuanLyThuVien
             _lblGVHuongDan = new Label
             {
                 AutoSize = true,
-                Text = "GV hướng dẫn: Phan Thị Tài",
+                Text = "GV hướng dẫn: Nguyễn Thế Hữu",
                 Font = new Font("Segoe UI", 12F, FontStyle.Italic),
                 ForeColor = Color.Black,
                 BackColor = Color.Transparent
@@ -326,14 +361,30 @@ namespace Forms_QuanLyThuVien
             panelMain.Controls.Add(childControl);
         }
 
+        // Forms_QuanLyThuVien/Forms_QuanLyThuVien/FormMain.cs
+
         private void lblSubDangXuat_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show("Đăng xuất tài khoản?", "Xác nhận",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                this.Close();
+                // 1. Đóng tất cả các form con đang mở (nếu có)
+                if (_currentChildForm != null)
+                    _currentChildForm.Close();
+
+                // 2. Ẩn form chính hiện tại (FormMain)
+                this.Hide();
+
+                // 3. Khởi tạo một form đăng nhập mới
+                FormLogin frmLogin = new FormLogin();
+
+                // 4. Hiển thị form đăng nhập. (Sử dụng Show() để không chặn FormMain)
+                frmLogin.Show();
+
+                // LƯU Ý: Không dùng this.Close() ở đây.
             }
         }
+
 
         private void lblSubThoat_Click(object sender, EventArgs e)
         {
@@ -358,18 +409,19 @@ namespace Forms_QuanLyThuVien
 
         private void lblDmTheLoai_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Màn hình Danh Mục - Thể loại");
+            OpenChildForm(new Frm_TheLoai());
         }
 
         private void lblDmTacGia_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Màn hình Danh Mục - Tác giả");
+            OpenChildForm(new Frm_TacGia());
         }
 
         private void lblDmNhaXuatBan_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Màn hình Danh Mục - Nhà xuất bản");
+            OpenChildForm(new Frm_NhaXuatBan());
         }
+
         // ---------------- CLICK SUBMENU MƯỢN TRẢ----------------
         private void lblMenuMuonTra_Click(object sender, EventArgs e)
         {
@@ -433,6 +485,66 @@ namespace Forms_QuanLyThuVien
             // Gọi lại handler thật
             lblMenuBaoCao_Click(sender, e);
         }
+
+        // ---------------- MENU TRỢ GIÚP ----------------
+        private void lblMenuTroGiup_Click(object sender, EventArgs e)
+        {
+            Form_HoTro fHoTro = new Form_HoTro();
+            fHoTro.ShowDialog();
+        }
+
+
+
+        // ---------------- MENU KHO ----------------
+        private void lblMenuKho_Click(object sender, EventArgs e)
+        {
+            menuKhoTimer.Start();
+        }
+
+        private void menuKhoTimer_Tick(object sender, EventArgs e)
+        {
+            // 3 dòng con: Danh mục Kho, Phiếu Mượn/Trả, Phiếu Phạt
+            int maxHeight = 2 * 25;
+
+            if (_khoCollapsed)
+            {
+                panelSubKho.Height += 10;
+                if (panelSubKho.Height >= maxHeight)
+                {
+                    panelSubKho.Height = maxHeight;
+                    menuKhoTimer.Stop();
+                    _khoCollapsed = false;
+                }
+            }
+            else
+            {
+                panelSubKho.Height -= 10;
+                if (panelSubKho.Height <= 0)
+                {
+                    panelSubKho.Height = 0;
+                    menuKhoTimer.Stop();
+                    _khoCollapsed = true;
+                }
+            }
+        }
+
+        // ---------------- CLICK SUBMENU KHO ----------------
+        // Giả định bạn sẽ tạo Frm_Kho.cs và Frm_PhieuPhat.cs mới.
+
+        // 1. Danh mục Kho (CRUD KHO table)
+        private void lblSubDmKho_Click(object sender, EventArgs e)
+        {
+            // Cần tạo Form Frm_Kho.cs mới
+            OpenChildForm(new Frm_Kho());
+        }
+
+        // 2. Phiếu Phạt
+        private void lblSubPhieuPhat_Click(object sender, EventArgs e)
+        {
+            // Giả định bạn sẽ tạo Form Frm_PhieuPhat.cs mới
+            OpenChildForm(new Frm_PhieuPhat());
+        }
+
 
     }
 }

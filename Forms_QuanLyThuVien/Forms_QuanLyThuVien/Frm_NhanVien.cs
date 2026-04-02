@@ -3,21 +3,90 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
+using System.Configuration;
 
 namespace Forms_QuanLyThuVien
 {
     public partial class Frm_NhanVien : Form
     {
-        // CHỈNH LẠI CHO ĐÚNG TÊN SERVER CỦA BẠN
+        // Đọc chuỗi kết nối từ App.config
         private readonly string _connectionString =
-            @"Data Source=DESKTOP-GP52F5J;Initial Catalog=QL_THUVIEN;Integrated Security=True";
+            ConfigurationManager.ConnectionStrings["QLThuVien"].ConnectionString;
 
-        private bool _isAdding = false;   // true = Thêm, false = Sửa
+        private bool _isAdding = false;    // true = Thêm, false = Sửa
 
         public Frm_NhanVien()
         {
             this.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
             InitializeComponent();
+
+            // Gán sự kiện SelectedIndexChanged cho cboChucVuNV (đã thay đổi trong Designer)
+            this.cboChucVuNV.SelectedIndexChanged += new System.EventHandler(this.cboChucVuNV_SelectedIndexChanged);
+        }
+
+        // ============ HÀM LẤY MÃ NHÂN VIÊN TỰ ĐỘNG ============
+        private string GetNextMaNV()
+        {
+            string nextMaNV = "NV001";
+            string sql = "SELECT MAX(MANV) FROM NHANVIEN";
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(_connectionString))
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    conn.Open();
+                    object result = cmd.ExecuteScalar();
+
+                    if (result != null && result != DBNull.Value)
+                    {
+                        string maxMaNV = result.ToString().Trim();
+                        if (maxMaNV.StartsWith("NV", StringComparison.OrdinalIgnoreCase) && maxMaNV.Length > 2)
+                        {
+                            string numberPart = maxMaNV.Substring(2);
+                            if (int.TryParse(numberPart, out int number))
+                            {
+                                number++;
+                                nextMaNV = "NV" + number.ToString("D3");
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi lấy mã nhân viên tự động: " + ex.Message, "Lỗi");
+                return "";
+            }
+            return nextMaNV;
+        }
+        // ===================================================
+
+        // ============ HÀM TÍNH LƯƠNG THEO CHỨC VỤ ============
+        private decimal GetLuongByChucVu(string chucVu)
+        {
+            // Dữ liệu giả định. Bạn có thể thay thế bằng logic truy vấn CSDL
+            switch (chucVu.Trim())
+            {
+                case "Quản lý":
+                    return 20000000;
+                case "Thủ thư chính":
+                    return 15000000;
+                case "Thủ thư":
+                    return 10000000;
+                default:
+                    return 7000000; // Mức lương cơ bản
+            }
+        }
+        // ===================================================
+
+        // ============ HÀM ĐIỀN DỮ LIỆU VÀO COMBOBOX CHỨC VỤ ============
+        private void LoadChucVu()
+        {
+            cboChucVuNV.Items.Clear();
+            cboChucVuNV.Items.Add("Quản lý");
+            cboChucVuNV.Items.Add("Thủ thư chính");
+            cboChucVuNV.Items.Add("Thủ thư");
+            cboChucVuNV.SelectedIndex = 0;
         }
 
         // ====== LOAD FORM ======
@@ -28,6 +97,9 @@ namespace Forms_QuanLyThuVien
             cboPhaiNV.Items.Add("Nam");
             cboPhaiNV.Items.Add("Nữ");
             cboPhaiNV.SelectedIndex = 0;
+
+            // Load chức vụ (cboChucVuNV)
+            LoadChucVu();
 
             // màu nền giống form độc giả
             this.BackColor = Color.GhostWhite;
@@ -56,12 +128,16 @@ namespace Forms_QuanLyThuVien
         // ====== BẬT/TẮT Ô NHẬP ======
         private void SetControlsNV(bool editing)
         {
-            txtMaNV.Enabled = editing && _isAdding;
+            // Mã NV tự động điền (luôn tắt)
+            txtMaNV.Enabled = false;
+
             txtHoTenNV.Enabled = editing;
             cboPhaiNV.Enabled = editing;
-            txtChucVuNV.Enabled = editing;
+            cboChucVuNV.Enabled = editing; // Chức vụ là ComboBox (đã thay đổi)
             dtNgayVaoNV.Enabled = editing;
-            txtLuongNV.Enabled = editing;
+
+            // Lương tự động điền (luôn tắt)
+            txtLuongNV.Enabled = false;
 
             btnLuuNV.Enabled = editing;
             btnHuyNV.Enabled = editing;
@@ -76,27 +152,40 @@ namespace Forms_QuanLyThuVien
         {
             txtMaNV.Clear();
             txtHoTenNV.Clear();
-            txtChucVuNV.Clear();
+
+            // Xóa/reset chức vụ và lương
+            cboChucVuNV.SelectedIndex = -1;
             txtLuongNV.Clear();
+
             if (cboPhaiNV.Items.Count > 0)
                 cboPhaiNV.SelectedIndex = 0;
             dtNgayVaoNV.Value = DateTime.Today;
         }
 
-        // ====== LOAD NHÂN VIÊN ======
+        // ====== LOAD NHÂN VIÊN (DÙNG SP) ======
         private void LoadNhanVien()
         {
-            using (SqlConnection conn = new SqlConnection(_connectionString))
-            using (SqlDataAdapter da = new SqlDataAdapter(
-                "SELECT MANV, HOTEN, PHAI, CHUCVU, NGAYVAOLAM, LUONG FROM NHANVIEN ORDER BY MANV", conn))
+            try
             {
-                DataTable dt = new DataTable();
-                da.Fill(dt);
-                dgvNhanVien.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
-                dgvNhanVien.DataSource = dt;
-                lblTongSoNV.Text = "Tổng số nhân viên: " + dt.Rows.Count;
-            }
+                using (SqlConnection conn = new SqlConnection(_connectionString))
+                using (SqlCommand cmd = new SqlCommand("sp_NhanVien_SelectAll", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
 
+                    using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                    {
+                        DataTable dt = new DataTable();
+                        da.Fill(dt);
+                        dgvNhanVien.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+                        dgvNhanVien.DataSource = dt;
+                        lblTongSoNV.Text = "Tổng số nhân viên: " + dt.Rows.Count;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi tải danh sách nhân viên: " + ex.Message, "Lỗi");
+            }
             FormatGrid();
         }
 
@@ -143,15 +232,40 @@ namespace Forms_QuanLyThuVien
             txtMaNV.Text = row.Cells["MANV"].Value?.ToString();
             txtHoTenNV.Text = row.Cells["HOTEN"].Value?.ToString();
             cboPhaiNV.Text = row.Cells["PHAI"].Value?.ToString();
-            txtChucVuNV.Text = row.Cells["CHUCVU"].Value?.ToString();
+
+            // Xử lý Chức vụ
+            cboChucVuNV.Text = row.Cells["CHUCVU"].Value?.ToString();
 
             if (DateTime.TryParse(row.Cells["NGAYVAOLAM"].Value?.ToString(), out DateTime ngayVao))
                 dtNgayVaoNV.Value = ngayVao;
 
-            txtLuongNV.Text = row.Cells["LUONG"].Value?.ToString();
+            // Xử lý Lương
+            if (decimal.TryParse(row.Cells["LUONG"].Value?.ToString(), out decimal luong))
+            {
+                txtLuongNV.Text = luong.ToString("N0");
+            }
+            else
+            {
+                txtLuongNV.Text = row.Cells["LUONG"].Value?.ToString();
+            }
+
 
             _isAdding = false;
             SetControlsNV(false);
+        }
+
+        // ====== SỰ KIỆN KHI CHỨC VỤ THAY ĐỔI (TỰ ĐỘNG ĐIỀN LƯƠNG) ======
+        private void cboChucVuNV_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            // Kiểm tra chỉ chạy khi đang ở chế độ thêm/sửa
+            if (!_isAdding && !btnSuaNV.Enabled) return;
+
+            ComboBox cbo = (ComboBox)sender;
+            string selectedChucVu = cbo.Text;
+            decimal luong = GetLuongByChucVu(selectedChucVu);
+
+            // Định dạng tiền tệ và điền vào txtLuongNV
+            txtLuongNV.Text = luong.ToString("N0");
         }
 
         // ====== NÚT THÊM ======
@@ -160,7 +274,20 @@ namespace Forms_QuanLyThuVien
             _isAdding = true;
             ClearInputs();
             SetControlsNV(true);
-            txtMaNV.Focus();
+
+            // 1. Tự động tạo Mã NV
+            string nextMaNV = GetNextMaNV();
+            if (string.IsNullOrEmpty(nextMaNV))
+            {
+                SetControlsNV(false);
+                _isAdding = false;
+                return;
+            }
+            txtMaNV.Text = nextMaNV;
+
+            // 2. Tự động điền Lương cho chức vụ mặc định
+            cboChucVuNV.SelectedIndex = 0; // Chọn giá trị mặc định (sẽ kích hoạt SelectedIndexChanged)
+            cboChucVuNV.Focus();
         }
 
         // ====== NÚT SỬA ======
@@ -174,55 +301,47 @@ namespace Forms_QuanLyThuVien
 
             _isAdding = false;
             SetControlsNV(true);
-            txtMaNV.Enabled = false; // không cho sửa mã
         }
 
-        // ====== NÚT LƯU (THÊM / SỬA) ======
+        // ====== NÚT LƯU (THÊM / SỬA) - DÙNG SP ======
         private void btnLuuNV_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtMaNV.Text) ||
-                string.IsNullOrWhiteSpace(txtHoTenNV.Text) ||
-                string.IsNullOrWhiteSpace(txtChucVuNV.Text) ||
-                string.IsNullOrWhiteSpace(txtLuongNV.Text))
+            string maNV = txtMaNV.Text.Trim();
+            string hoTen = txtHoTenNV.Text.Trim();
+            string chucVu = cboChucVuNV.Text.Trim();
+
+            // Loại bỏ dấu phân cách (,) để parse số
+            string luongText = txtLuongNV.Text.Trim().Replace(".", "").Replace(",", "");
+
+            if (string.IsNullOrWhiteSpace(maNV) ||
+                string.IsNullOrWhiteSpace(hoTen) ||
+                string.IsNullOrWhiteSpace(chucVu) ||
+                string.IsNullOrWhiteSpace(luongText))
             {
-                MessageBox.Show("Vui lòng nhập đầy đủ thông tin.", "Thông báo");
+                MessageBox.Show("Vui lòng nhập đầy đủ thông tin (Mã NV, Họ tên, Chức vụ, Lương).", "Thông báo");
                 return;
             }
 
-            if (!decimal.TryParse(txtLuongNV.Text, out decimal luong))
+            if (!decimal.TryParse(luongText, out decimal luong))
             {
-                MessageBox.Show("Lương phải là số.", "Thông báo");
-                txtLuongNV.Focus();
+                MessageBox.Show("Lương không hợp lệ. Vui lòng kiểm tra lại.", "Thông báo");
                 return;
             }
 
             using (SqlConnection conn = new SqlConnection(_connectionString))
             using (SqlCommand cmd = conn.CreateCommand())
             {
-                if (_isAdding)
-                {
-                    cmd.CommandText = @"
-                        INSERT INTO NHANVIEN(MANV, HOTEN, PHAI, CHUCVU, NGAYVAOLAM, LUONG)
-                        VALUES(@MANV, @HOTEN, @PHAI, @CHUCVU, @NGAYVAOLAM, @LUONG)";
-                }
-                else
-                {
-                    cmd.CommandText = @"
-                        UPDATE NHANVIEN
-                        SET HOTEN = @HOTEN,
-                            PHAI = @PHAI,
-                            CHUCVU = @CHUCVU,
-                            NGAYVAOLAM = @NGAYVAOLAM,
-                            LUONG = @LUONG
-                        WHERE MANV = @MANV";
-                }
+                // Chọn Stored Procedure
+                cmd.CommandText = _isAdding ? "sp_NhanVien_Insert" : "sp_NhanVien_Update";
+                cmd.CommandType = CommandType.StoredProcedure;
 
-                cmd.Parameters.AddWithValue("@MANV", txtMaNV.Text.Trim());
-                cmd.Parameters.AddWithValue("@HOTEN", txtHoTenNV.Text.Trim());
-                cmd.Parameters.AddWithValue("@PHAI", cboPhaiNV.Text);
-                cmd.Parameters.AddWithValue("@CHUCVU", txtChucVuNV.Text.Trim());
-                cmd.Parameters.AddWithValue("@NGAYVAOLAM", dtNgayVaoNV.Value.Date);
-                cmd.Parameters.AddWithValue("@LUONG", luong);
+                // Tham số truyền vào
+                cmd.Parameters.Add("@MANV", SqlDbType.Char, 5).Value = maNV;
+                cmd.Parameters.Add("@HOTEN", SqlDbType.NVarChar, 100).Value = hoTen;
+                cmd.Parameters.Add("@PHAI", SqlDbType.NVarChar, 5).Value = cboPhaiNV.Text;
+                cmd.Parameters.Add("@CHUCVU", SqlDbType.NVarChar, 50).Value = chucVu;
+                cmd.Parameters.Add("@NGAYVAOLAM", SqlDbType.Date).Value = dtNgayVaoNV.Value.Date;
+                cmd.Parameters.Add("@LUONG", SqlDbType.Money).Value = luong;
 
                 try
                 {
@@ -231,15 +350,33 @@ namespace Forms_QuanLyThuVien
                     MessageBox.Show("Lưu dữ liệu thành công!", "Thông báo");
                     LoadNhanVien();
                     SetControlsNV(false);
+                    _isAdding = false;
+                }
+                catch (SqlException sqlex)
+                {
+                    string errorMessage = "Lỗi khi lưu nhân viên: ";
+                    if (sqlex.Number == 2627 || sqlex.Number == 2601)
+                    {
+                        errorMessage += "Mã nhân viên đã tồn tại hoặc dữ liệu bị trùng lặp.";
+                    }
+                    else if (sqlex.Number == 515)
+                    {
+                        errorMessage += "Vui lòng nhập đầy đủ các trường bắt buộc.";
+                    }
+                    else
+                    {
+                        errorMessage += sqlex.Message;
+                    }
+                    MessageBox.Show(errorMessage, "Lỗi SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Lỗi khi lưu nhân viên: " + ex.Message, "Lỗi");
+                    MessageBox.Show("Lỗi hệ thống: " + ex.Message, "Lỗi");
                 }
             }
         }
 
-        // ====== NÚT XÓA ======
+        // ====== NÚT XÓA - DÙNG SP ======
         private void btnXoaNV_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtMaNV.Text))
@@ -253,10 +390,10 @@ namespace Forms_QuanLyThuVien
                 return;
 
             using (SqlConnection conn = new SqlConnection(_connectionString))
-            using (SqlCommand cmd = new SqlCommand(
-                "DELETE FROM NHANVIEN WHERE MANV = @MANV", conn))
+            using (SqlCommand cmd = new SqlCommand("sp_NhanVien_Delete", conn))
             {
-                cmd.Parameters.AddWithValue("@MANV", txtMaNV.Text.Trim());
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add("@MANV", SqlDbType.Char, 5).Value = txtMaNV.Text.Trim(); // Sửa lại kiểu tham số
 
                 try
                 {
@@ -265,6 +402,19 @@ namespace Forms_QuanLyThuVien
                     MessageBox.Show("Đã xóa nhân viên!", "Thông báo");
                     LoadNhanVien();
                     ClearInputs();
+                }
+                catch (SqlException sqlex)
+                {
+                    string errorMessage = "Lỗi khi xóa nhân viên: ";
+                    if (sqlex.Number == 547)
+                    {
+                        errorMessage += "Không thể xóa nhân viên này vì họ đang có dữ liệu liên quan (ví dụ: Phiếu Mượn). Vui lòng xóa các dữ liệu liên quan trước.";
+                    }
+                    else
+                    {
+                        errorMessage += sqlex.Message;
+                    }
+                    MessageBox.Show(errorMessage, "Lỗi SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 catch (Exception ex)
                 {

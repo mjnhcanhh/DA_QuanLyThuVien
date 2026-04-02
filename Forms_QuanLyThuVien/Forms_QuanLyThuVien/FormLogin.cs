@@ -2,15 +2,15 @@
 using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
+using System.Configuration; 
 
 namespace Forms_QuanLyThuVien
 {
     public partial class FormLogin : Form
     {
-        // Chuỗi kết nối cùng dùng với các form khác
-        private string _connectionString =
-            @"Data Source=DESKTOP-GP52F5J;Initial Catalog=QL_THUVIEN;Integrated Security=True";
-
+        // Đọc chuỗi kết nối từ App.config
+        private readonly string _connectionString =
+            ConfigurationManager.ConnectionStrings["QLThuVien"].ConnectionString; 
         public FormLogin()
         {
             InitializeComponent();
@@ -34,6 +34,7 @@ namespace Forms_QuanLyThuVien
             try
             {
                 using (SqlConnection conn = new SqlConnection(_connectionString))
+                // sp_NhanVien_Login đã được thiết lập đúng để sử dụng Stored Procedure
                 using (SqlCommand cmd = new SqlCommand("sp_NhanVien_Login", conn))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
@@ -47,16 +48,16 @@ namespace Forms_QuanLyThuVien
                     {
                         string hoTen = reader["HoTen"].ToString();
                         string tk = reader["TaiKhoan"].ToString();
+                        string role = reader["Role"].ToString(); 
                         reader.Close();
 
                         // Mở form chính, dùng constructor mặc định
                         FormMain main = new FormMain();
-                        // Truyền thông tin bằng hàm SetThongTinNhanVien
-                        main.SetThongTinNhanVien(hoTen, tk);
+                        // CẬP NHẬT: Truyền thông tin Tên, Tài khoản VÀ Vai trò
+                        main.SetThongTinNhanVien(hoTen, tk, role);
 
-                        this.Hide();
-                        main.ShowDialog();
-                        this.Close();
+                        this.Hide();         
+                        main.Show();
                     }
                     else
                     {

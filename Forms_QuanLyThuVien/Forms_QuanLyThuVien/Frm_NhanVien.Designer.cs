@@ -29,7 +29,8 @@ namespace Forms_QuanLyThuVien
             this.btnThemNV = new System.Windows.Forms.Button();
             this.txtLuongNV = new System.Windows.Forms.TextBox();
             this.dtNgayVaoNV = new System.Windows.Forms.DateTimePicker();
-            this.txtChucVuNV = new System.Windows.Forms.TextBox();
+            // ĐÃ THAY ĐỔI: Thay thế txtChucVuNV bằng cboChucVuNV
+            this.cboChucVuNV = new System.Windows.Forms.ComboBox();
             this.cboPhaiNV = new System.Windows.Forms.ComboBox();
             this.txtHoTenNV = new System.Windows.Forms.TextBox();
             this.txtMaNV = new System.Windows.Forms.TextBox();
@@ -48,7 +49,7 @@ namespace Forms_QuanLyThuVien
             // pnlThongTinNV
             // 
             this.pnlThongTinNV.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-                                    | System.Windows.Forms.AnchorStyles.Left)));
+                                        | System.Windows.Forms.AnchorStyles.Left)));
             this.pnlThongTinNV.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlThongTinNV.BackColor = System.Drawing.Color.White;
             this.pnlThongTinNV.Controls.Add(this.btnThoat);
@@ -59,7 +60,7 @@ namespace Forms_QuanLyThuVien
             this.pnlThongTinNV.Controls.Add(this.btnThemNV);
             this.pnlThongTinNV.Controls.Add(this.txtLuongNV);
             this.pnlThongTinNV.Controls.Add(this.dtNgayVaoNV);
-            this.pnlThongTinNV.Controls.Add(this.txtChucVuNV);
+            this.pnlThongTinNV.Controls.Add(this.cboChucVuNV); // ĐÃ THAY ĐỔI
             this.pnlThongTinNV.Controls.Add(this.cboPhaiNV);
             this.pnlThongTinNV.Controls.Add(this.txtHoTenNV);
             this.pnlThongTinNV.Controls.Add(this.txtMaNV);
@@ -155,12 +156,15 @@ namespace Forms_QuanLyThuVien
             this.dtNgayVaoNV.Size = new System.Drawing.Size(250, 22);
             this.dtNgayVaoNV.TabIndex = 4;
             // 
-            // txtChucVuNV
+            // cboChucVuNV (ĐÃ THAY ĐỔI TỪ txtChucVuNV)
             // 
-            this.txtChucVuNV.Location = new System.Drawing.Point(130, 130);
-            this.txtChucVuNV.Name = "txtChucVuNV";
-            this.txtChucVuNV.Size = new System.Drawing.Size(250, 22);
-            this.txtChucVuNV.TabIndex = 3;
+            this.cboChucVuNV.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboChucVuNV.FormattingEnabled = true;
+            this.cboChucVuNV.Location = new System.Drawing.Point(130, 130);
+            this.cboChucVuNV.Name = "cboChucVuNV";
+            this.cboChucVuNV.Size = new System.Drawing.Size(250, 24);
+            this.cboChucVuNV.TabIndex = 3;
+            this.cboChucVuNV.SelectedIndexChanged += new System.EventHandler(this.cboChucVuNV_SelectedIndexChanged); // GÁN SỰ KIỆN MỚI
             // 
             // cboPhaiNV
             // 
@@ -250,8 +254,8 @@ namespace Forms_QuanLyThuVien
             this.dgvNhanVien.AllowUserToAddRows = false;
             this.dgvNhanVien.AllowUserToDeleteRows = false;
             this.dgvNhanVien.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-                                    | System.Windows.Forms.AnchorStyles.Left)
-                                    | System.Windows.Forms.AnchorStyles.Right)));
+                                        | System.Windows.Forms.AnchorStyles.Left)
+                                        | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvNhanVien.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvNhanVien.Location = new System.Drawing.Point(448, 12);
             this.dgvNhanVien.MultiSelect = false;
@@ -259,7 +263,7 @@ namespace Forms_QuanLyThuVien
             this.dgvNhanVien.ReadOnly = true;
             this.dgvNhanVien.RowHeadersWidth = 51;
             this.dgvNhanVien.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvNhanVien.Size = new System.Drawing.Size(820, 410);   // thấp xuống một chút
+            this.dgvNhanVien.Size = new System.Drawing.Size(820, 410);
             this.dgvNhanVien.TabIndex = 1;
             this.dgvNhanVien.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvNhanVien_CellClick);
             // 
@@ -267,7 +271,7 @@ namespace Forms_QuanLyThuVien
             // 
             this.lblTongSoNV.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.lblTongSoNV.AutoSize = true;
-            this.lblTongSoNV.Location = new System.Drawing.Point(445, 430);   // ngay dưới lưới
+            this.lblTongSoNV.Location = new System.Drawing.Point(445, 430);
             this.lblTongSoNV.Name = "lblTongSoNV";
             this.lblTongSoNV.Size = new System.Drawing.Size(130, 16);
             this.lblTongSoNV.TabIndex = 2;
@@ -305,7 +309,7 @@ namespace Forms_QuanLyThuVien
         private System.Windows.Forms.TextBox txtMaNV;
         private System.Windows.Forms.TextBox txtHoTenNV;
         private System.Windows.Forms.ComboBox cboPhaiNV;
-        private System.Windows.Forms.TextBox txtChucVuNV;
+        private System.Windows.Forms.ComboBox cboChucVuNV; // ĐÃ THAY ĐỔI
         private System.Windows.Forms.DateTimePicker dtNgayVaoNV;
         private System.Windows.Forms.TextBox txtLuongNV;
         private System.Windows.Forms.Button btnThemNV;

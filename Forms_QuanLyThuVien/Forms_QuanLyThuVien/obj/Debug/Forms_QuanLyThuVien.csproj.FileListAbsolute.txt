@@ -1,0 +1,74 @@
+C:\Users\MINH\OneDrive\Desktop\test\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.csproj.AssemblyReference.cache
+C:\Users\MINH\OneDrive\Desktop\test\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Properties.Resources.resources
+C:\Users\MINH\OneDrive\Desktop\test\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.csproj.GenerateResource.cache
+C:\Users\MINH\OneDrive\Desktop\test\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.csproj.CoreCompileInputs.cache
+C:\Users\MINH\OneDrive\Desktop\test\Forms_QuanLyThuVien\Forms_QuanLyThuVien\bin\Debug\Forms_QuanLyThuVien.exe.config
+C:\Users\MINH\OneDrive\Desktop\test\Forms_QuanLyThuVien\Forms_QuanLyThuVien\bin\Debug\Forms_QuanLyThuVien.exe
+C:\Users\MINH\OneDrive\Desktop\test\Forms_QuanLyThuVien\Forms_QuanLyThuVien\bin\Debug\Forms_QuanLyThuVien.pdb
+C:\Users\MINH\OneDrive\Desktop\test\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.exe
+C:\Users\MINH\OneDrive\Desktop\test\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.pdb
+C:\Users\MINH\OneDrive\Desktop\test\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Form1.resources
+C:\Users\MINH\OneDrive\Desktop\test\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.FormMain.resources
+C:\Users\MINH\OneDrive\Desktop\test\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.FormLogin.resources
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\bin\Debug\Forms_QuanLyThuVien.exe.config
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\bin\Debug\Forms_QuanLyThuVien.exe
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\bin\Debug\Forms_QuanLyThuVien.pdb
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.csproj.AssemblyReference.cache
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_BaoCaoThongKe.resources
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_DocGia.resources
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.FormLogin.resources
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.FormMain.resources
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_MuonTra.resources
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_NhanVien.resources
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_TaiLieu.resources
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_TimKiemNhanVien.resources
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_TimKiemTaiLieu.resources
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Properties.Resources.resources
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.UCDoiMatKhau.resources
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.UCTaoTaiKhoan.resources
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.csproj.GenerateResource.cache
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.csproj.CoreCompileInputs.cache
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.exe
+D:\1.Download\1. Làm đồ án\3.đồ án hệ quản trị\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.pdb
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.csproj.AssemblyReference.cache
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_BaoCaoThongKe.resources
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_DocGia.resources
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.FormLogin.resources
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.FormMain.resources
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_MuonTra.resources
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_NhanVien.resources
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_TaiLieu.resources
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_TimKiemNhanVien.resources
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_TimKiemTaiLieu.resources
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Properties.Resources.resources
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.UCDoiMatKhau.resources
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.UCTaoTaiKhoan.resources
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.csproj.GenerateResource.cache
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.csproj.CoreCompileInputs.cache
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\bin\Debug\Forms_QuanLyThuVien.exe.config
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\bin\Debug\Forms_QuanLyThuVien.exe
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\bin\Debug\Forms_QuanLyThuVien.pdb
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.exe
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.pdb
+D:\Môn Học\HCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.exe.config
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\bin\Debug\Forms_QuanLyThuVien.exe.config
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\bin\Debug\Forms_QuanLyThuVien.exe
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\bin\Debug\Forms_QuanLyThuVien.pdb
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.csproj.AssemblyReference.cache
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.exe.config
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_BaoCaoThongKe.resources
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_DocGia.resources
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.FormLogin.resources
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.FormMain.resources
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_MuonTra.resources
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_NhanVien.resources
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_TaiLieu.resources
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_TimKiemNhanVien.resources
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Frm_TimKiemTaiLieu.resources
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.Properties.Resources.resources
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.UCDoiMatKhau.resources
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.UCTaoTaiKhoan.resources
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.csproj.GenerateResource.cache
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.csproj.CoreCompileInputs.cache
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.exe
+D:\Môn Học\HCSDL\DAMH_HQTCSDL\Forms_QuanLyThuVien\Forms_QuanLyThuVien\obj\Debug\Forms_QuanLyThuVien.pdb

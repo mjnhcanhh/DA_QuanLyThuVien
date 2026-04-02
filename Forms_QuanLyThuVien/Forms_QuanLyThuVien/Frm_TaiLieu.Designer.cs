@@ -1,4 +1,7 @@
-﻿namespace Forms_QuanLyThuVien
+﻿using System.Windows.Forms;
+using System.Drawing;
+
+namespace Forms_QuanLyThuVien
 {
     partial class Frm_TaiLieu
     {
@@ -28,13 +31,16 @@
             this.lblSoLuong = new System.Windows.Forms.Label();
             this.txtSoLuong = new System.Windows.Forms.TextBox();
             this.lblMaTL = new System.Windows.Forms.Label();
-            this.txtMaTL = new System.Windows.Forms.TextBox();
+            this.cboMaTL = new System.Windows.Forms.ComboBox();
+            this.btnMoTL = new System.Windows.Forms.Button();
             this.lblMaTG = new System.Windows.Forms.Label();
-            this.txtMaTG = new System.Windows.Forms.TextBox();
+            this.cboMaTG = new System.Windows.Forms.ComboBox();
+            this.btnMoTG = new System.Windows.Forms.Button();
             this.lblMaNXB = new System.Windows.Forms.Label();
-            this.txtMaNXB = new System.Windows.Forms.TextBox();
+            this.cboMaNXB = new System.Windows.Forms.ComboBox();
+            this.btnMoNXB = new System.Windows.Forms.Button();
             this.lblMaKho = new System.Windows.Forms.Label();
-            this.txtMaKho = new System.Windows.Forms.TextBox();
+            this.cboMaKho = new System.Windows.Forms.ComboBox();
             this.btnThem = new System.Windows.Forms.Button();
             this.btnSua = new System.Windows.Forms.Button();
             this.btnXoa = new System.Windows.Forms.Button();
@@ -47,6 +53,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvTaiLieu)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
+
             // 
             // lblMaSach
             // 
@@ -55,7 +62,6 @@
             this.lblMaSach.Location = new System.Drawing.Point(20, 35);
             this.lblMaSach.Name = "lblMaSach";
             this.lblMaSach.Size = new System.Drawing.Size(61, 16);
-            this.lblMaSach.TabIndex = 0;
             this.lblMaSach.Text = "Mã sách:";
             // 
             // txtMaSach
@@ -63,7 +69,6 @@
             this.txtMaSach.Location = new System.Drawing.Point(140, 32);
             this.txtMaSach.Name = "txtMaSach";
             this.txtMaSach.Size = new System.Drawing.Size(250, 22);
-            this.txtMaSach.TabIndex = 0;
             // 
             // lblTenSach
             // 
@@ -72,7 +77,6 @@
             this.lblTenSach.Location = new System.Drawing.Point(20, 70);
             this.lblTenSach.Name = "lblTenSach";
             this.lblTenSach.Size = new System.Drawing.Size(66, 16);
-            this.lblTenSach.TabIndex = 0;
             this.lblTenSach.Text = "Tên sách:";
             // 
             // txtTenSach
@@ -80,7 +84,6 @@
             this.txtTenSach.Location = new System.Drawing.Point(140, 67);
             this.txtTenSach.Name = "txtTenSach";
             this.txtTenSach.Size = new System.Drawing.Size(250, 22);
-            this.txtTenSach.TabIndex = 1;
             // 
             // lblNamXB
             // 
@@ -89,7 +92,6 @@
             this.lblNamXB.Location = new System.Drawing.Point(20, 105);
             this.lblNamXB.Name = "lblNamXB";
             this.lblNamXB.Size = new System.Drawing.Size(92, 16);
-            this.lblNamXB.TabIndex = 0;
             this.lblNamXB.Text = "Năm xuất bản:";
             // 
             // txtNamXB
@@ -97,7 +99,6 @@
             this.txtNamXB.Location = new System.Drawing.Point(140, 102);
             this.txtNamXB.Name = "txtNamXB";
             this.txtNamXB.Size = new System.Drawing.Size(250, 22);
-            this.txtNamXB.TabIndex = 2;
             // 
             // lblGia
             // 
@@ -106,7 +107,6 @@
             this.lblGia.Location = new System.Drawing.Point(20, 140);
             this.lblGia.Name = "lblGia";
             this.lblGia.Size = new System.Drawing.Size(31, 16);
-            this.lblGia.TabIndex = 0;
             this.lblGia.Text = "Giá:";
             // 
             // txtGia
@@ -114,7 +114,6 @@
             this.txtGia.Location = new System.Drawing.Point(140, 137);
             this.txtGia.Name = "txtGia";
             this.txtGia.Size = new System.Drawing.Size(250, 22);
-            this.txtGia.TabIndex = 3;
             // 
             // lblSoLuong
             // 
@@ -123,7 +122,6 @@
             this.lblSoLuong.Location = new System.Drawing.Point(20, 175);
             this.lblSoLuong.Name = "lblSoLuong";
             this.lblSoLuong.Size = new System.Drawing.Size(63, 16);
-            this.lblSoLuong.TabIndex = 0;
             this.lblSoLuong.Text = "Số lượng:";
             // 
             // txtSoLuong
@@ -131,7 +129,6 @@
             this.txtSoLuong.Location = new System.Drawing.Point(140, 172);
             this.txtSoLuong.Name = "txtSoLuong";
             this.txtSoLuong.Size = new System.Drawing.Size(250, 22);
-            this.txtSoLuong.TabIndex = 4;
             // 
             // lblMaTL
             // 
@@ -140,15 +137,23 @@
             this.lblMaTL.Location = new System.Drawing.Point(20, 210);
             this.lblMaTL.Name = "lblMaTL";
             this.lblMaTL.Size = new System.Drawing.Size(75, 16);
-            this.lblMaTL.TabIndex = 0;
             this.lblMaTL.Text = "Mã thể loại:";
             // 
-            // txtMaTL
+            // cboMaTL
             // 
-            this.txtMaTL.Location = new System.Drawing.Point(140, 207);
-            this.txtMaTL.Name = "txtMaTL";
-            this.txtMaTL.Size = new System.Drawing.Size(250, 22);
-            this.txtMaTL.TabIndex = 5;
+            this.cboMaTL.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboMaTL.Location = new System.Drawing.Point(140, 207);
+            this.cboMaTL.Name = "cboMaTL";
+            this.cboMaTL.Size = new System.Drawing.Size(210, 24);
+            // 
+            // btnMoTL
+            // 
+            this.btnMoTL.Location = new System.Drawing.Point(355, 206);
+            this.btnMoTL.Name = "btnMoTL";
+            this.btnMoTL.Size = new System.Drawing.Size(35, 26);
+            this.btnMoTL.Text = "...";
+            this.btnMoTL.UseVisualStyleBackColor = true;
+            this.btnMoTL.Click += new System.EventHandler(this.btnMoTL_Click);
             // 
             // lblMaTG
             // 
@@ -157,15 +162,23 @@
             this.lblMaTG.Location = new System.Drawing.Point(20, 245);
             this.lblMaTG.Name = "lblMaTG";
             this.lblMaTG.Size = new System.Drawing.Size(72, 16);
-            this.lblMaTG.TabIndex = 0;
             this.lblMaTG.Text = "Mã tác giả:";
             // 
-            // txtMaTG
+            // cboMaTG
             // 
-            this.txtMaTG.Location = new System.Drawing.Point(140, 242);
-            this.txtMaTG.Name = "txtMaTG";
-            this.txtMaTG.Size = new System.Drawing.Size(250, 22);
-            this.txtMaTG.TabIndex = 6;
+            this.cboMaTG.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboMaTG.Location = new System.Drawing.Point(140, 242);
+            this.cboMaTG.Name = "cboMaTG";
+            this.cboMaTG.Size = new System.Drawing.Size(210, 24);
+            // 
+            // btnMoTG
+            // 
+            this.btnMoTG.Location = new System.Drawing.Point(355, 241);
+            this.btnMoTG.Name = "btnMoTG";
+            this.btnMoTG.Size = new System.Drawing.Size(35, 26);
+            this.btnMoTG.Text = "...";
+            this.btnMoTG.UseVisualStyleBackColor = true;
+            this.btnMoTG.Click += new System.EventHandler(this.btnMoTG_Click);
             // 
             // lblMaNXB
             // 
@@ -174,15 +187,23 @@
             this.lblMaNXB.Location = new System.Drawing.Point(20, 280);
             this.lblMaNXB.Name = "lblMaNXB";
             this.lblMaNXB.Size = new System.Drawing.Size(74, 16);
-            this.lblMaNXB.TabIndex = 0;
             this.lblMaNXB.Text = "Mã nhà XB:";
             // 
-            // txtMaNXB
+            // cboMaNXB
             // 
-            this.txtMaNXB.Location = new System.Drawing.Point(140, 277);
-            this.txtMaNXB.Name = "txtMaNXB";
-            this.txtMaNXB.Size = new System.Drawing.Size(250, 22);
-            this.txtMaNXB.TabIndex = 7;
+            this.cboMaNXB.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboMaNXB.Location = new System.Drawing.Point(140, 277);
+            this.cboMaNXB.Name = "cboMaNXB";
+            this.cboMaNXB.Size = new System.Drawing.Size(210, 24);
+            // 
+            // btnMoNXB
+            // 
+            this.btnMoNXB.Location = new System.Drawing.Point(355, 276);
+            this.btnMoNXB.Name = "btnMoNXB";
+            this.btnMoNXB.Size = new System.Drawing.Size(35, 26);
+            this.btnMoNXB.Text = "...";
+            this.btnMoNXB.UseVisualStyleBackColor = true;
+            this.btnMoNXB.Click += new System.EventHandler(this.btnMoNXB_Click);
             // 
             // lblMaKho
             // 
@@ -191,15 +212,14 @@
             this.lblMaKho.Location = new System.Drawing.Point(20, 315);
             this.lblMaKho.Name = "lblMaKho";
             this.lblMaKho.Size = new System.Drawing.Size(54, 16);
-            this.lblMaKho.TabIndex = 0;
             this.lblMaKho.Text = "Mã kho:";
             // 
-            // txtMaKho
+            // cboMaKho
             // 
-            this.txtMaKho.Location = new System.Drawing.Point(140, 312);
-            this.txtMaKho.Name = "txtMaKho";
-            this.txtMaKho.Size = new System.Drawing.Size(250, 22);
-            this.txtMaKho.TabIndex = 8;
+            this.cboMaKho.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboMaKho.Location = new System.Drawing.Point(140, 312);
+            this.cboMaKho.Name = "cboMaKho";
+            this.cboMaKho.Size = new System.Drawing.Size(250, 24);
             // 
             // btnThem
             // 
@@ -207,7 +227,6 @@
             this.btnThem.Location = new System.Drawing.Point(23, 350);
             this.btnThem.Name = "btnThem";
             this.btnThem.Size = new System.Drawing.Size(85, 30);
-            this.btnThem.TabIndex = 9;
             this.btnThem.Text = "Thêm";
             this.btnThem.UseVisualStyleBackColor = true;
             this.btnThem.Click += new System.EventHandler(this.btnThem_Click);
@@ -218,7 +237,6 @@
             this.btnSua.Location = new System.Drawing.Point(114, 350);
             this.btnSua.Name = "btnSua";
             this.btnSua.Size = new System.Drawing.Size(85, 30);
-            this.btnSua.TabIndex = 10;
             this.btnSua.Text = "Sửa";
             this.btnSua.UseVisualStyleBackColor = true;
             this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
@@ -229,7 +247,6 @@
             this.btnXoa.Location = new System.Drawing.Point(205, 350);
             this.btnXoa.Name = "btnXoa";
             this.btnXoa.Size = new System.Drawing.Size(85, 30);
-            this.btnXoa.TabIndex = 11;
             this.btnXoa.Text = "Xóa";
             this.btnXoa.UseVisualStyleBackColor = true;
             this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
@@ -240,7 +257,6 @@
             this.btnHuy.Location = new System.Drawing.Point(296, 350);
             this.btnHuy.Name = "btnHuy";
             this.btnHuy.Size = new System.Drawing.Size(85, 30);
-            this.btnHuy.TabIndex = 12;
             this.btnHuy.Text = "Hủy";
             this.btnHuy.UseVisualStyleBackColor = true;
             this.btnHuy.Click += new System.EventHandler(this.btnHuy_Click);
@@ -251,7 +267,6 @@
             this.btnLuu.Location = new System.Drawing.Point(114, 386);
             this.btnLuu.Name = "btnLuu";
             this.btnLuu.Size = new System.Drawing.Size(85, 30);
-            this.btnLuu.TabIndex = 13;
             this.btnLuu.Text = "Lưu";
             this.btnLuu.UseVisualStyleBackColor = true;
             this.btnLuu.Click += new System.EventHandler(this.btnLuu_Click);
@@ -262,7 +277,6 @@
             this.btnThoat.Location = new System.Drawing.Point(205, 386);
             this.btnThoat.Name = "btnThoat";
             this.btnThoat.Size = new System.Drawing.Size(85, 30);
-            this.btnThoat.TabIndex = 14;
             this.btnThoat.Text = "Thoát";
             this.btnThoat.UseVisualStyleBackColor = true;
             this.btnThoat.Click += new System.EventHandler(this.btnThoat_Click);
@@ -280,7 +294,6 @@
             this.dgvTaiLieu.RowHeadersWidth = 51;
             this.dgvTaiLieu.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvTaiLieu.Size = new System.Drawing.Size(1023, 517);
-            this.dgvTaiLieu.TabIndex = 1;
             this.dgvTaiLieu.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvTaiLieu_CellClick);
             // 
             // lblTongSo
@@ -289,7 +302,6 @@
             this.lblTongSo.Location = new System.Drawing.Point(455, 551);
             this.lblTongSo.Name = "lblTongSo";
             this.lblTongSo.Size = new System.Drawing.Size(111, 16);
-            this.lblTongSo.TabIndex = 2;
             this.lblTongSo.Text = "Tổng số tài liệu: 0";
             // 
             // groupBox1
@@ -305,13 +317,16 @@
             this.groupBox1.Controls.Add(this.lblSoLuong);
             this.groupBox1.Controls.Add(this.txtSoLuong);
             this.groupBox1.Controls.Add(this.lblMaTL);
-            this.groupBox1.Controls.Add(this.txtMaTL);
+            this.groupBox1.Controls.Add(this.cboMaTL);
+            this.groupBox1.Controls.Add(this.btnMoTL);
             this.groupBox1.Controls.Add(this.lblMaTG);
-            this.groupBox1.Controls.Add(this.txtMaTG);
+            this.groupBox1.Controls.Add(this.cboMaTG);
+            this.groupBox1.Controls.Add(this.btnMoTG);
             this.groupBox1.Controls.Add(this.lblMaNXB);
-            this.groupBox1.Controls.Add(this.txtMaNXB);
+            this.groupBox1.Controls.Add(this.cboMaNXB);
+            this.groupBox1.Controls.Add(this.btnMoNXB);
             this.groupBox1.Controls.Add(this.lblMaKho);
-            this.groupBox1.Controls.Add(this.txtMaKho);
+            this.groupBox1.Controls.Add(this.cboMaKho);
             this.groupBox1.Controls.Add(this.btnThem);
             this.groupBox1.Controls.Add(this.btnSua);
             this.groupBox1.Controls.Add(this.btnXoa);
@@ -320,8 +335,7 @@
             this.groupBox1.Controls.Add(this.btnThoat);
             this.groupBox1.Location = new System.Drawing.Point(20, 18);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(420, 420);
-            this.groupBox1.TabIndex = 0;
+            this.groupBox1.Size = new System.Drawing.Size(420, 430);
             this.groupBox1.TabStop = false;
             // 
             // Frm_TaiLieu
@@ -356,13 +370,16 @@
         private System.Windows.Forms.Label lblSoLuong;
         private System.Windows.Forms.TextBox txtSoLuong;
         private System.Windows.Forms.Label lblMaTL;
-        private System.Windows.Forms.TextBox txtMaTL;
+        private System.Windows.Forms.ComboBox cboMaTL;
+        private System.Windows.Forms.Button btnMoTL; // MỚI
         private System.Windows.Forms.Label lblMaTG;
-        private System.Windows.Forms.TextBox txtMaTG;
+        private System.Windows.Forms.ComboBox cboMaTG;
+        private System.Windows.Forms.Button btnMoTG; // MỚI
         private System.Windows.Forms.Label lblMaNXB;
-        private System.Windows.Forms.TextBox txtMaNXB;
+        private System.Windows.Forms.ComboBox cboMaNXB;
+        private System.Windows.Forms.Button btnMoNXB; // MỚI
         private System.Windows.Forms.Label lblMaKho;
-        private System.Windows.Forms.TextBox txtMaKho;
+        private System.Windows.Forms.ComboBox cboMaKho;
         private System.Windows.Forms.Button btnThem;
         private System.Windows.Forms.Button btnSua;
         private System.Windows.Forms.Button btnXoa;

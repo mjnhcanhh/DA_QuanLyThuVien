@@ -1,0 +1,356 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|d:\\m\u00F4n h\u1ECDc\\hcsdl\\damh_hqtcsdl\\forms_quanlythuvien\\forms_quanlythuvien\\formmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\formmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|d:\\m\u00F4n h\u1ECDc\\hcsdl\\damh_hqtcsdl\\forms_quanlythuvien\\forms_quanlythuvien\\frm_tacgia.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\frm_tacgia.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|d:\\m\u00F4n h\u1ECDc\\hcsdl\\damh_hqtcsdl\\forms_quanlythuvien\\forms_quanlythuvien\\frm.theloai.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\frm.theloai.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|d:\\m\u00F4n h\u1ECDc\\hcsdl\\damh_hqtcsdl\\forms_quanlythuvien\\forms_quanlythuvien\\frm_nhaxuatban.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\frm_nhaxuatban.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|d:\\m\u00F4n h\u1ECDc\\hcsdl\\damh_hqtcsdl\\forms_quanlythuvien\\forms_quanlythuvien\\formlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\formlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|d:\\m\u00F4n h\u1ECDc\\hcsdl\\damh_hqtcsdl\\forms_quanlythuvien\\forms_quanlythuvien\\uctaotaikhoan.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\uctaotaikhoan.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|d:\\m\u00F4n h\u1ECDc\\hcsdl\\damh_hqtcsdl\\forms_quanlythuvien\\forms_quanlythuvien\\uctaotaikhoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\uctaotaikhoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\forms_quanlythuvien\\frm_timkiemtailieu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\frm_timkiemtailieu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\forms_quanlythuvien\\frm.theloai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\frm.theloai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\forms_quanlythuvien\\form_hotro.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\form_hotro.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Form_HoTro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:Forms_QuanLyThuVien\\Form_HoTro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\forms_quanlythuvien\\ucdoimatkhau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\ucdoimatkhau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\forms_quanlythuvien\\frm_timkiemnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\frm_timkiemnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\forms_quanlythuvien\\frm_timkiemnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\frm_timkiemnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\forms_quanlythuvien\\frm_baocaothongke.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\frm_baocaothongke.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\forms_quanlythuvien\\form_hotro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\form_hotro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\forms_quanlythuvien\\ucdoimatkhau.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\ucdoimatkhau.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\forms_quanlythuvien\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\forms_quanlythuvien\\frm_timkiemtailieu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\frm_timkiemtailieu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\forms_quanlythuvien\\frm_docgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{C0EC5170-B70A-4AC2-9414-5878B00B36BF}|Forms_QuanLyThuVien\\Forms_QuanLyThuVien.csproj|solutionrelative:forms_quanlythuvien\\frm_docgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FormMain.cs",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\FormMain.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\FormMain.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\FormMain.cs",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\FormMain.cs",
+              "ViewState": "AgIAACsBAAAAAAAAAAAqwK0BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-24T10:51:58.073Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Frm_TacGia.Designer.cs",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm_TacGia.Designer.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\Frm_TacGia.Designer.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm_TacGia.Designer.cs",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\Frm_TacGia.Designer.cs",
+              "ViewState": "AgIAAMIAAAAAAAAAAAAAANcAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T12:34:37.995Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Frm.TheLoai.Designer.cs",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm.TheLoai.Designer.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\Frm.TheLoai.Designer.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm.TheLoai.Designer.cs",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\Frm.TheLoai.Designer.cs",
+              "ViewState": "AgIAAL8AAAAAAAAAAAAAANEAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T12:33:55.468Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Frm_NhaXuatBan.Designer.cs",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm_NhaXuatBan.Designer.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\Frm_NhaXuatBan.Designer.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm_NhaXuatBan.Designer.cs",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\Frm_NhaXuatBan.Designer.cs",
+              "ViewState": "AgIAANEAAAAAAAAAAAAAAOMAAABMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T12:33:32.988Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "UCTaoTaiKhoan.cs",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\UCTaoTaiKhoan.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\UCTaoTaiKhoan.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\UCTaoTaiKhoan.cs",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\UCTaoTaiKhoan.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T11:35:31.809Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Frm_TimKiemTaiLieu.cs",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm_TimKiemTaiLieu.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\Frm_TimKiemTaiLieu.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm_TimKiemTaiLieu.cs",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\Frm_TimKiemTaiLieu.cs",
+              "ViewState": "AgIAAJkAAAAAAAAAAAAQwLQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-27T12:18:48.347Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "FormLogin.cs",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\FormLogin.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\FormLogin.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\FormLogin.cs",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\FormLogin.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAAADUAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T12:02:19.666Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "UCTaoTaiKhoan.Designer.cs",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\UCTaoTaiKhoan.Designer.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\UCTaoTaiKhoan.Designer.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\UCTaoTaiKhoan.Designer.cs",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\UCTaoTaiKhoan.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T12:01:15.768Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Frm.TheLoai.cs [Design]",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm.TheLoai.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\Frm.TheLoai.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm.TheLoai.cs [Design]",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\Frm.TheLoai.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T09:15:00.623Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Form_HoTro.Designer.cs",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Form_HoTro.Designer.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\Form_HoTro.Designer.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Form_HoTro.Designer.cs",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\Form_HoTro.Designer.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAACYAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T07:23:27.835Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Frm_TimKiemNhanVien.cs",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm_TimKiemNhanVien.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\Frm_TimKiemNhanVien.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm_TimKiemNhanVien.cs",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\Frm_TimKiemNhanVien.cs",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAQwHAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-27T12:19:30.314Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "UCDoiMatKhau.cs",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\UCDoiMatKhau.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\UCDoiMatKhau.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\UCDoiMatKhau.cs",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\UCDoiMatKhau.cs",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAuwAQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-27T12:24:07.013Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Form_HoTro.cs",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Form_HoTro.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\Form_HoTro.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Form_HoTro.cs",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\Form_HoTro.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T06:19:04.542Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Frm_TimKiemNhanVien.cs [Design]",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm_TimKiemNhanVien.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\Frm_TimKiemNhanVien.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm_TimKiemNhanVien.cs [Design]",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\Frm_TimKiemNhanVien.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T07:20:42.38Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Frm_BaoCaoThongKe.cs",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm_BaoCaoThongKe.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\Frm_BaoCaoThongKe.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm_BaoCaoThongKe.cs",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\Frm_BaoCaoThongKe.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAqwAoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-27T12:20:42.511Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Form_HoTro.cs [Design]",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Form_HoTro.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\Form_HoTro.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Form_HoTro.cs [Design]",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\Form_HoTro.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T07:04:15.732Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Frm_DocGia.cs [Design]",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm_DocGia.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\Frm_DocGia.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm_DocGia.cs [Design]",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\Frm_DocGia.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-29T05:20:00.144Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "UCDoiMatKhau.Designer.cs",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\UCDoiMatKhau.Designer.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\UCDoiMatKhau.Designer.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\UCDoiMatKhau.Designer.cs",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\UCDoiMatKhau.Designer.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAAAsAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-29T11:48:22.098Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Frm_TimKiemTaiLieu.cs [Design]",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm_TimKiemTaiLieu.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\Frm_TimKiemTaiLieu.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Frm_TimKiemTaiLieu.cs [Design]",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\Frm_TimKiemTaiLieu.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-29T06:05:00.342Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Program.cs",
+              "RelativeDocumentMoniker": "Forms_QuanLyThuVien\\Program.cs",
+              "ToolTip": "D:\\M\u00F4n H\u1ECDc\\HCSDL\\DAMH_HQTCSDL\\Forms_QuanLyThuVien\\Forms_QuanLyThuVien\\Program.cs",
+              "RelativeToolTip": "Forms_QuanLyThuVien\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-27T12:00:01.027Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

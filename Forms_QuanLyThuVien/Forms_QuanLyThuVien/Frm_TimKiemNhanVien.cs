@@ -2,14 +2,15 @@
 using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
+using System.Configuration;
 
-namespace Forms_QuanLyThuVien   // Nếu là project QL_NHANVIEN thì đổi namespace cho đúng
+namespace Forms_QuanLyThuVien
 {
     public partial class Frm_TimKiemNhanVien : Form
     {
-        // NHỚ sửa chuỗi kết nối cho đúng máy của bạn
+        // Đọc chuỗi kết nối từ App.config
         private readonly string _connectionString =
-            @"Data Source=DESKTOP-GP52F5J;Initial Catalog=QL_THUVIEN;Integrated Security=True";
+            ConfigurationManager.ConnectionStrings["QLThuVien"].ConnectionString;
 
         public Frm_TimKiemNhanVien()
         {
@@ -80,8 +81,13 @@ namespace Forms_QuanLyThuVien   // Nếu là project QL_NHANVIEN thì đổi nam
                 using (SqlCommand cmd = new SqlCommand("sp_NhanVien_TimKiem", conn))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@Option", option);
-                    cmd.Parameters.AddWithValue("@Keyword", keyword);
+
+                    // Sử dụng ADD() rõ ràng để đảm bảo kiểu dữ liệu (Option là INT)
+                    cmd.Parameters.Add("@Option", SqlDbType.Int).Value = option;
+
+                    // Sử dụng ADD() rõ ràng cho Keyword (NVARCHAR) để hỗ trợ tiếng Việt và tránh lỗi type
+                    // Đã loại bỏ .Trim() ở đây vì đã trim ở biến keyword và đảm bảo tham số NVARCHAR(100)
+                    cmd.Parameters.Add("@Keyword", SqlDbType.NVarChar, 100).Value = keyword;
 
                     SqlDataAdapter da = new SqlDataAdapter(cmd);
                     DataTable dt = new DataTable();

@@ -37,10 +37,16 @@ namespace Forms_QuanLyThuVien
 
         // submenu Hệ Thống
         private Panel panelSubHeThong;
-        private Label lblSubTaoTaiKhoan;
-        private Label lblSubDoiMatKhau;
-        private Label lblSubDangXuat;
         private Label lblSubThoat;
+        private Label lblSubDangXuat;
+        private Label lblSubDoiMatKhau;
+        private Label lblSubTaoTaiKhoan;
+
+        // submenu KHO (MỚI)
+        private Label lblMenuKho;
+        private Panel panelSubKho;
+        private Label lblSubDmKho;
+        private Label lblSubPhieuPhat;
 
         // top bar
         private Button btnThoat;
@@ -50,7 +56,8 @@ namespace Forms_QuanLyThuVien
         // timers
         private Timer menuHeThongTimer;
         private Timer menuDanhMucTimer;
-        private Timer menuTimKiemTimer;   // <--- mới
+        private Timer menuTimKiemTimer;
+        private Timer menuKhoTimer; // <-- TIMER MỚI
 
         /// <summary>
         ///  Clean up any resources being used.
@@ -100,25 +107,41 @@ namespace Forms_QuanLyThuVien
             this.menuHeThongTimer = new System.Windows.Forms.Timer(this.components);
             this.menuDanhMucTimer = new System.Windows.Forms.Timer(this.components);
             this.menuTimKiemTimer = new System.Windows.Forms.Timer(this.components);
+
+            // Khai báo và khởi tạo components mới cho KHO
+            this.lblMenuKho = new System.Windows.Forms.Label();
+            this.panelSubKho = new System.Windows.Forms.Panel();
+            this.lblSubDmKho = new System.Windows.Forms.Label();
+            this.lblSubPhieuPhat = new System.Windows.Forms.Label();
+            this.menuKhoTimer = new System.Windows.Forms.Timer(this.components);
+
             this.panelMenu.SuspendLayout();
             this.panelSubTimKiem.SuspendLayout();
             this.panelSubDanhMuc.SuspendLayout();
             this.panelSubHeThong.SuspendLayout();
             this.panelTop.SuspendLayout();
+            this.panelSubKho.SuspendLayout(); // <-- THÊM KHỞI TẠO SUB KHO
             this.SuspendLayout();
             // 
             // panelMenu
             // 
             this.panelMenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(215)))));
+            // Sửa đổi thứ tự controls để thêm KHO
             this.panelMenu.Controls.Add(this.lblMenuTroGiup);
             this.panelMenu.Controls.Add(this.lblMenuBaoCao);
             this.panelMenu.Controls.Add(this.panelSubTimKiem);
             this.panelMenu.Controls.Add(this.lblMenuTimKiem);
-            this.panelMenu.Controls.Add(this.lblMenuMuonTra);
+
+            // THÊM KHO MENU
+            this.panelMenu.Controls.Add(this.panelSubKho);
+            this.panelMenu.Controls.Add(this.lblMenuKho);
+
+            this.panelMenu.Controls.Add(this.lblMenuMuonTra); // Giữ lại Mượn Trả
             this.panelMenu.Controls.Add(this.panelSubDanhMuc);
             this.panelMenu.Controls.Add(this.lblMenuDanhMuc);
             this.panelMenu.Controls.Add(this.panelSubHeThong);
             this.panelMenu.Controls.Add(this.lblMenuHeThong);
+
             this.panelMenu.Dock = System.Windows.Forms.DockStyle.Left;
             this.panelMenu.Location = new System.Drawing.Point(0, 0);
             this.panelMenu.Name = "panelMenu";
@@ -128,21 +151,22 @@ namespace Forms_QuanLyThuVien
             // lblMenuTroGiup
             // 
             this.lblMenuTroGiup.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblMenuTroGiup.Location = new System.Drawing.Point(0, 270);
+            this.lblMenuTroGiup.Location = new System.Drawing.Point(0, 405); // Điều chỉnh vị trí sau KHO (ví dụ: 360 + 45 = 405)
             this.lblMenuTroGiup.Name = "lblMenuTroGiup";
             this.lblMenuTroGiup.Size = new System.Drawing.Size(202, 45);
             this.lblMenuTroGiup.TabIndex = 0;
-            this.lblMenuTroGiup.Text = "   Trợ Giúp";
+            this.lblMenuTroGiup.Text = "   Trợ Giúp";
             this.lblMenuTroGiup.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblMenuTroGiup.Click += new System.EventHandler(this.lblMenuTroGiup_Click);
             // 
             // lblMenuBaoCao
             // 
             this.lblMenuBaoCao.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblMenuBaoCao.Location = new System.Drawing.Point(0, 225);
+            this.lblMenuBaoCao.Location = new System.Drawing.Point(0, 360); // Điều chỉnh vị trí sau KHO (ví dụ: 315 + 45 = 360)
             this.lblMenuBaoCao.Name = "lblMenuBaoCao";
             this.lblMenuBaoCao.Size = new System.Drawing.Size(202, 45);
             this.lblMenuBaoCao.TabIndex = 1;
-            this.lblMenuBaoCao.Text = "   Báo Cáo Thống Kê";
+            this.lblMenuBaoCao.Text = "   Báo Cáo Thống Kê";
             this.lblMenuBaoCao.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblMenuBaoCao.Click += new System.EventHandler(this.lblMenuBaoCaoThongKe_Click);
             // 
@@ -153,7 +177,7 @@ namespace Forms_QuanLyThuVien
             this.panelSubTimKiem.Controls.Add(this.lblTkDocGia);
             this.panelSubTimKiem.Controls.Add(this.lblTkTaiLieu);
             this.panelSubTimKiem.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelSubTimKiem.Location = new System.Drawing.Point(0, 225);
+            this.panelSubTimKiem.Location = new System.Drawing.Point(0, 360); // Điều chỉnh vị trí
             this.panelSubTimKiem.Name = "panelSubTimKiem";
             this.panelSubTimKiem.Size = new System.Drawing.Size(202, 0);
             this.panelSubTimKiem.TabIndex = 11;
@@ -197,24 +221,73 @@ namespace Forms_QuanLyThuVien
             // lblMenuTimKiem
             // 
             this.lblMenuTimKiem.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblMenuTimKiem.Location = new System.Drawing.Point(0, 180);
+            this.lblMenuTimKiem.Location = new System.Drawing.Point(0, 315); // Điều chỉnh vị trí
             this.lblMenuTimKiem.Name = "lblMenuTimKiem";
             this.lblMenuTimKiem.Size = new System.Drawing.Size(202, 45);
             this.lblMenuTimKiem.TabIndex = 2;
-            this.lblMenuTimKiem.Text = "   Tìm Kiếm";
+            this.lblMenuTimKiem.Text = "   Tìm Kiếm";
             this.lblMenuTimKiem.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblMenuTimKiem.Click += new System.EventHandler(this.lblMenuTimKiem_Click);
             // 
             // lblMenuMuonTra
             // 
             this.lblMenuMuonTra.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblMenuMuonTra.Location = new System.Drawing.Point(0, 135);
+            this.lblMenuMuonTra.Location = new System.Drawing.Point(0, 270); // Điều chỉnh vị trí
             this.lblMenuMuonTra.Name = "lblMenuMuonTra";
             this.lblMenuMuonTra.Size = new System.Drawing.Size(202, 45);
             this.lblMenuMuonTra.TabIndex = 3;
-            this.lblMenuMuonTra.Text = "   Mượn - Trả";
+            this.lblMenuMuonTra.Text = "   Mượn - Trả";
             this.lblMenuMuonTra.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblMenuMuonTra.Click += new System.EventHandler(this.lblMenuMuonTra_Click);
+
+            // 
+            // panelSubKho (MỚI)
+            // 
+            this.panelSubKho.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(140)))), ((int)(((byte)(235)))));
+            this.panelSubKho.Controls.Add(this.lblSubPhieuPhat);
+            this.panelSubKho.Controls.Add(this.lblSubDmKho);
+            this.panelSubKho.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelSubKho.Location = new System.Drawing.Point(0, 225); // Vị trí sau lblMenuKho
+            this.panelSubKho.Name = "panelSubKho";
+            this.panelSubKho.Size = new System.Drawing.Size(202, 0);
+            this.panelSubKho.TabIndex = 13;
+            // 
+            // lblSubPhieuPhat (MỚI)
+            // 
+            this.lblSubPhieuPhat.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblSubPhieuPhat.Location = new System.Drawing.Point(0, 25);
+            this.lblSubPhieuPhat.Name = "lblSubPhieuPhat";
+            this.lblSubPhieuPhat.Padding = new System.Windows.Forms.Padding(25, 0, 0, 0);
+            this.lblSubPhieuPhat.Size = new System.Drawing.Size(202, 25);
+            this.lblSubPhieuPhat.TabIndex = 1;
+            this.lblSubPhieuPhat.Text = "★ Phiếu Phạt";
+            this.lblSubPhieuPhat.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblSubPhieuPhat.Click += new System.EventHandler(this.lblSubPhieuPhat_Click);
+            // 
+            // lblSubDmKho (MỚI)
+            // 
+            this.lblSubDmKho.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblSubDmKho.Location = new System.Drawing.Point(0, 0);
+            this.lblSubDmKho.Name = "lblSubDmKho";
+            this.lblSubDmKho.Padding = new System.Windows.Forms.Padding(25, 0, 0, 0);
+            this.lblSubDmKho.Size = new System.Drawing.Size(202, 25);
+            this.lblSubDmKho.TabIndex = 0;
+            this.lblSubDmKho.Text = "★ Danh mục Kho";
+            this.lblSubDmKho.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblSubDmKho.Click += new System.EventHandler(this.lblSubDmKho_Click);
+
+            // 
+            // lblMenuKho (MỚI)
+            // 
+            this.lblMenuKho.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblMenuKho.Location = new System.Drawing.Point(0, 180); // Vị trí sau panelSubDanhMuc
+            this.lblMenuKho.Name = "lblMenuKho";
+            this.lblMenuKho.Size = new System.Drawing.Size(202, 45);
+            this.lblMenuKho.TabIndex = 12;
+            this.lblMenuKho.Text = "   Kho";
+            this.lblMenuKho.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblMenuKho.Click += new System.EventHandler(this.lblMenuKho_Click);
+
             // 
             // panelSubDanhMuc
             // 
@@ -310,7 +383,7 @@ namespace Forms_QuanLyThuVien
             this.lblMenuDanhMuc.Name = "lblMenuDanhMuc";
             this.lblMenuDanhMuc.Size = new System.Drawing.Size(202, 45);
             this.lblMenuDanhMuc.TabIndex = 4;
-            this.lblMenuDanhMuc.Text = "   Danh Mục";
+            this.lblMenuDanhMuc.Text = "   Danh Mục";
             this.lblMenuDanhMuc.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblMenuDanhMuc.Click += new System.EventHandler(this.lblMenuDanhMuc_Click);
             // 
@@ -382,7 +455,7 @@ namespace Forms_QuanLyThuVien
             this.lblMenuHeThong.Name = "lblMenuHeThong";
             this.lblMenuHeThong.Size = new System.Drawing.Size(202, 45);
             this.lblMenuHeThong.TabIndex = 7;
-            this.lblMenuHeThong.Text = "   Hệ Thống";
+            this.lblMenuHeThong.Text = "   Hệ Thống";
             this.lblMenuHeThong.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblMenuHeThong.Click += new System.EventHandler(this.lblMenuHeThong_Click);
             // 
@@ -457,6 +530,13 @@ namespace Forms_QuanLyThuVien
             // 
             this.menuTimKiemTimer.Interval = 10;
             this.menuTimKiemTimer.Tick += new System.EventHandler(this.menuTimKiemTimer_Tick);
+
+            // 
+            // menuKhoTimer (MỚI)
+            // 
+            this.menuKhoTimer.Interval = 10;
+            this.menuKhoTimer.Tick += new System.EventHandler(this.menuKhoTimer_Tick);
+
             // 
             // FormMain
             // 
@@ -477,6 +557,7 @@ namespace Forms_QuanLyThuVien
             this.panelSubHeThong.ResumeLayout(false);
             this.panelTop.ResumeLayout(false);
             this.panelTop.PerformLayout();
+            this.panelSubKho.ResumeLayout(false); // <-- THÊM KHỞI TẠO SUB KHO
             this.ResumeLayout(false);
 
         }

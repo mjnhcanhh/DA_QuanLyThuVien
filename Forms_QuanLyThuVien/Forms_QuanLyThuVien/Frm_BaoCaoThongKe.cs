@@ -1,15 +1,16 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
-using System.Drawing;
 using System.Windows.Forms;
+using System.Drawing;
+using System.Configuration; 
 
 namespace Forms_QuanLyThuVien
 {
     public partial class Frm_BaoCaoThongKe : Form
     {
         private readonly string _connectionString =
-            @"Data Source=DESKTOP-GP52F5J;Initial Catalog=QL_THUVIEN;Integrated Security=True";
+             ConfigurationManager.ConnectionStrings["QLThuVien"].ConnectionString;
 
         public Frm_BaoCaoThongKe()
         {
@@ -22,15 +23,19 @@ namespace Forms_QuanLyThuVien
             // màu mè nhẹ
             this.BackColor = Color.GhostWhite;
             dgvBaoCao.BackgroundColor = Color.White;
+            dgvBaoCao.DefaultCellStyle.SelectionBackColor = Color.FromArgb(0, 120, 215);
+            dgvBaoCao.DefaultCellStyle.SelectionForeColor = Color.White;
 
             // ====== Đổ dữ liệu combobox ======
             cboTuyChon.Items.Clear();
-            cboTuyChon.Items.Add("Doanh thu theo tháng (CURSOR)");
+            cboTuyChon.Items.Add("Doanh thu theo tháng"); // Đã bỏ (CURSOR) trong tên hiển thị
             cboTuyChon.Items.Add("Số lượt mượn sách theo tháng");
             cboTuyChon.SelectedIndex = 0;
 
             dgvBaoCao.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvBaoCao.ReadOnly = true;
         }
+
         private void btnThongKe_Click(object sender, EventArgs e)
         {
             if (cboTuyChon.SelectedItem == null)
@@ -40,6 +45,9 @@ namespace Forms_QuanLyThuVien
             }
 
             string option = cboTuyChon.SelectedItem.ToString();
+
+            // Clear data trước khi load mới
+            dgvBaoCao.DataSource = null;
 
             try
             {
@@ -51,14 +59,14 @@ namespace Forms_QuanLyThuVien
                 {
                     LoadBaoCao_LuotMuonTheoThang();
                 }
-
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi khi thống kê: " + ex.Message, "Lỗi");
             }
         }
-        // ====== GỌI PROC CÓ CURSOR ======
+
+        // ====== BÁO CÁO DOANH THU THEO THÁNG (SỬ DỤNG SET-BASED QUERY TƯƠNG ĐƯƠNG) ======
         private void LoadBaoCao_DoanhThuTheoThang()
         {
             using (SqlConnection conn = new SqlConnection(_connectionString))
@@ -72,13 +80,18 @@ namespace Forms_QuanLyThuVien
 
                 dgvBaoCao.DataSource = dt;
 
-                if (dgvBaoCao.Columns.Contains("THANG"))
-                    dgvBaoCao.Columns["THANG"].HeaderText = "Tháng";
+                if (dgvBaoCao.Columns.Contains("Thang"))
+                    dgvBaoCao.Columns["Thang"].HeaderText = "Tháng";
 
-                if (dgvBaoCao.Columns.Contains("TONGDOANHTHU"))
-                    dgvBaoCao.Columns["TONGDOANHTHU"].HeaderText = "Tổng doanh thu";
+                if (dgvBaoCao.Columns.Contains("TongDoanhThu")) // Tên cột trả về từ SP
+                {
+                    dgvBaoCao.Columns["TongDoanhThu"].HeaderText = "Tổng doanh thu (VNĐ)";
+                    dgvBaoCao.Columns["TongDoanhThu"].DefaultCellStyle.Format = "N0"; // Định dạng tiền tệ
+                }
             }
         }
+
+        // ====== BÁO CÁO SỐ LƯỢT MƯỢN THEO THÁNG ======
         private void LoadBaoCao_LuotMuonTheoThang()
         {
             using (SqlConnection conn = new SqlConnection(_connectionString))
@@ -90,7 +103,6 @@ namespace Forms_QuanLyThuVien
                 DataTable dt = new DataTable();
                 da.Fill(dt);
 
-                dgvBaoCao.AutoGenerateColumns = true;
                 dgvBaoCao.DataSource = dt;
 
                 if (dgvBaoCao.Columns.Contains("Thang"))
@@ -104,7 +116,6 @@ namespace Forms_QuanLyThuVien
                 }
             }
         }
-
 
 
         private void btnThoat_Click(object sender, EventArgs e)
